@@ -1,0 +1,6 @@
+# Fichiers temporaires de Visual Studio
+.vs/
+
+# Fichiers de compilation
+bin/
+obj/
