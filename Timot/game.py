@@ -157,15 +157,19 @@ if __name__ == "__main__":
     from upgrader import Upgrader
     from ship import Ship, acheter_premier_vaisseau
     from trader import Trader
+    from davy_jones import DavyJones
 
     os.makedirs("logs", exist_ok=True)  # On créé le dossier de logs s'il n'existe pas
     log("main", "Init game")
+
+    davy = DavyJones(sdk, player_id, poste.new("davy-jones"))
 
     sdk = SimeisSDK(USERNAME, IP, PORT)
     player_id = sdk.player["playerId"]
 
     poste = BureauDePoste(sdk, player_id)
     upg = Upgrader(sdk, player_id, poste.new("upgrader"))
+    
 
     player = sdk.get_player_status()
     station_id = player["stations"][0]
@@ -177,6 +181,7 @@ if __name__ == "__main__":
     upg.start()
     trader.start()
     ship.start()
+    davy.start()
 
     # Et on lance le système de poste
     try:
