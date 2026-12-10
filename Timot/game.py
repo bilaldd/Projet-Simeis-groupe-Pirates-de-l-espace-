@@ -146,9 +146,11 @@ class Facteur:
 
 ### Game init
 
-USERNAME = "mon_user"
-IP = "0.0.0.0"
-PORT = 8080
+USERNAME = "Space-Pirates-new-gen"
+IP = "78.123.114.124"
+PORT = 42666
+
+print("coucou")
 
 # Condition pour checker si on importe le code,
 #   ou si on l'exécute dans le terminal
@@ -162,7 +164,6 @@ if __name__ == "__main__":
     os.makedirs("logs", exist_ok=True)  # On créé le dossier de logs s'il n'existe pas
     log("main", "Init game")
 
-    davy = DavyJones(sdk, player_id, poste.new("davy-jones"))
 
     sdk = SimeisSDK(USERNAME, IP, PORT)
     player_id = sdk.player["playerId"]
@@ -170,6 +171,7 @@ if __name__ == "__main__":
     poste = BureauDePoste(sdk, player_id)
     upg = Upgrader(sdk, player_id, poste.new("upgrader"))
     
+    davy = DavyJones(sdk, player_id, poste.new("davy-jones"))
 
     player = sdk.get_player_status()
     station_id = player["stations"][0]

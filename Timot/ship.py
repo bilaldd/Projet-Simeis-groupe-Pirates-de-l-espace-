@@ -193,6 +193,14 @@ class Ship(GameActor):
                             break
                         except Exception:
                             continue
+            # On relit l'état après l'affectation de l'équipage :
+            # sans vitesse, le SDK refuse tout calcul de navigation.
+            ship = self.sdk.get_ship_status(self.ship_id)
+            speed = float(ship.get("stats", {}).get("speed", 0) or 0)
+
+            if speed <= 0:
+                self.log("Attente d'un pilote actif : vitesse du vaisseau = 0")
+                return 2
 
             # --- E. DEMANDE D'UPGRADE ET DU "GO" À L'UPGRADER ---
             if not getattr(self, "go_upgrader", False):
