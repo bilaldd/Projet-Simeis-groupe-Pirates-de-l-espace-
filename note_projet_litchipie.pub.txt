@@ -1,1 +1,0 @@
-note et fonction à utiliser a partir du fichier sdk.py:
