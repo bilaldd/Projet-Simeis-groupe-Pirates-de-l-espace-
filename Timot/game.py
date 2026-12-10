@@ -146,7 +146,7 @@ class Facteur:
 
 ### Game init
 
-USERNAME = "Space-Pirates-new-gen-new-gen"
+USERNAME = "Space-Pirates-new-gen-new-gen-new-gen"
 IP = "78.123.114.124"
 PORT = 42666
 

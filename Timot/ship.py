@@ -193,14 +193,16 @@ class Ship(GameActor):
                             break
                         except Exception:
                             continue
-                        # On relit l'état après l'affectation de l'équipage
-            # et on mémorise la vitesse actuelle du vaisseau.
+            # On relit l'état après l'affectation de l'équipage :
+            # sans vitesse, le SDK refuse tout calcul de navigation.
             ship = self.sdk.get_ship_status(self.ship_id)
-            self.speed_ship = float(ship.get("stats", {}).get("speed", 0) or 0)
+            speed = float(ship.get("stats", {}).get("speed", 0) or 0)
 
+            if speed <= 0:
+                self.log("Attente d'un pilote actif : vitesse du vaisseau = 0")
+                return 2
 
             # --- E. DEMANDE D'UPGRADE ET DU "GO" À L'UPGRADER ---
-
             if not getattr(self, "go_upgrader", False):
                 if not getattr(self, "attente_upgrader", False):
                     # Construction de la liste `priorities` attendue par Upgrader._select_safe_ship
@@ -220,7 +222,6 @@ class Ship(GameActor):
                         cible="upgrader",
                                                 ship_id=self.ship_id,
                         station_id=self.station_id,
-                        speed_ship=self.speed_ship,
                         priorities=priorities
                     )
                     self.attente_upgrader = True
