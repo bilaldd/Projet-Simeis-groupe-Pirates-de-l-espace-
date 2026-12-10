@@ -13,22 +13,24 @@ class Trader(GameActor):
         self.alive = True
 
     # Ici, j'initialise mon trader
-   
-        # avoir les prix du marché
+    def hire_crew(self, sta, crewtype):
+        return self.sdk.post(f"/station/{sta}/crew/hire/{crewtype.lower()}")
+    
+    # avoir les prix du marché
     def get_market_price(self):
-        return self.get("/market/prices")
+        return self.sdk.get("/market/prices")
 
         # acheter les ressources
     def buy_resource(self, sta, res, amnt):
-        return self.post(f"/market/{sta}/buy/{res}/{amnt}")
+        return self.sdk.post(f"/market/{sta}/buy/{res}/{amnt}")
 
         # vendre les ressources
     def sell_resource(self, sta, res, amnt):
-        return self.post(f"/market/{sta}/sell/{res}/{amnt}")
+        return self.sdk.post(f"/market/{sta}/sell/{res}/{amnt}")
 
         #info sur les ressources
     def get_resources_info(self):
-        return self.get("/resources")
+        return self.sdk.get("/resources")
 
         # calcul approximatif d'un achat de ressources et autres achat potentiels
     def calculate_profit(self, sta, res, amnt): 
