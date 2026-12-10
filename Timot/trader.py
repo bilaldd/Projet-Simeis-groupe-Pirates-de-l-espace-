@@ -1,8 +1,5 @@
 from game import GameActor
 
-import json
-import random
-import time
 
 class Trader(GameActor):
     def __init__(self, sdk, player_id, station_id, msg):
@@ -12,54 +9,107 @@ class Trader(GameActor):
         self.sdk = sdk
         self.alive = True
 
-    # Ici, j'initialise mon trader
-   
-        # avoir les prix du marché
-    def get_market_price(self):
-        return self.get("/market/prices")
+        # Variables de synchronisation avec le Ship
+        self.demande_vidage_ship = None
+        self.quantite_a_liberer = 0
+        self.dernier_bilan = None
+        self.vaisseau_revenu = False  # Passe à True dès le 1er retour du vaisseau à la station
 
-        # acheter les ressources
-    def buy_resource(self, sta, res, amnt):
-        return self.post(f"/market/{sta}/buy/{res}/{amnt}")
-
-        # vendre les ressources
-    def sell_resource(self, sta, res, amnt):
-        return self.post(f"/market/{sta}/sell/{res}/{amnt}")
-
-        #info sur les ressources
-    def get_resources_info(self):
-        return self.get("/resources")
-
-        # calcul approximatif d'un achat de ressources et autres achat potentiels
-    def calculate_profit(self, sta, res, amnt): 
-          profit = res - sta - amnt
-          return profit 
-    
-        # Exécuté une seule fois
+    # Au démarrage, on n'embauche PAS encore le Trader pour éviter de payer son salaire pendant le 1er vol
     def init(self):
-        self.log("Init trader")      # Message à afficher dans les logs
+        self.log("Init trader (en attente du 1er aller-retour du vaisseau)")
 
-    # Ici, je gère les messages envoyés par mes compatriotes
+    def _embaucher_et_assigner_trader(self):
+        if not self.sdk.station_has_trader(self.station_id):
+            reponse_embauche = self.sdk.hire_crew(self.station_id, "trader")
+            trader_id = reponse_embauche["id"]
+            self.sdk.assign_trader_to_station(self.station_id, trader_id)
+            self.log(f"1er aller-retour du vaisseau terminé ! Trader embauché (ID: {trader_id}) et assigné.")
+
+    # Réception des messages envoyés par le Ship
     def handle_message(self, src, msg):
-        super().handle_message(src, msg)    # LAISSEZ ÇA ICI SVP
+        super().handle_message(src, msg)  # LAISSEZ ÇA ICI SVP
 
-    # Ici, le code qui sera appelé en boucle
-    # calcul restes 25%
-    stock_actuel = 75
-    capacite_max = 100
-    stock_a_garder = capacite_max * 0.25  # 25 % de la capacité max
+        if not isinstance(msg, dict):
+            return
 
-    if stock_actuel > stock_a_garder:
-     surplus = stock_actuel - stock_a_garder  # 100 unités à vendre
-     pourcentage_surplus = (surplus / capacite_max) * 100  # 10.0 % au-dessus du stock_a_garder
-    
-    print(f"Surplus à vendre : {surplus} unités (+{pourcentage_surplus:.1f} %)")
+        msg_type = msg.get("type")
 
+        # 1. Bilan envoyé par le Ship dès qu'il revient à la station après son aller-retour
+        if msg_type == "bilan_boucle":
+            self.vaisseau_revenu = True
+            self.dernier_bilan = msg
+            self.log(
+                f"Bilan reçu du Ship {msg.get('ship_id')} : "
+                f"Durée = {msg.get('temps_sec')}s | Coût = {msg.get('cout_total')}"
+            )
 
-    
-    
-    #envoie un message à la personne qui s'occupe du ship pour lui dire que le stockage est vide
+        # 2. Alerte du Ship s'il reste du cargo à bord (quota 75% atteint)
+        elif msg_type == "station_pleine":
+            self.vaisseau_revenu = True
+            self.demande_vidage_ship = msg.get("ship_id")
+            self.quantite_a_liberer = msg.get("total_restant", 0)
+            self.log(
+                f"Alerte reçue du Ship {self.demande_vidage_ship} : "
+                f"libération de {self.quantite_a_liberer} unités requise."
+            )
+
+    # Boucle principale du Trader
     def loop(self):
-        self.msg.put(trader_message="c'est bon, j'ai vendu les ressources")  
-        return 1  # J'ai décidé que j'attendrai 1 sec avant la prochaine boucle
-   
+        station = self.sdk.get_station_status(self.station_id)
+        sta_cargo = station.get("cargo", {})
+        sta_cap = sta_cargo.get("capacity", 0)
+        sta_res = sta_cargo.get("resources", {})
+
+        if sta_cap <= 0:
+            return 2
+
+        limite_stock_75 = int(sta_cap * 0.75)
+
+        ressources_vendables = {
+            res: qte
+            for res, qte in sta_res.items()
+            if res not in ("fuel", "hull") and qte > 0
+        }
+        stock_actuel_hors_fuel = sum(v for k, v in sta_res.items() if k != "fuel")
+
+        # Tant que le vaisseau n'a pas fait son 1er aller-retour (pas de bilan reçu et rien déchargé), on attend
+        if not self.vaisseau_revenu and not ressources_vendables:
+            return 2
+
+        # Dès le 1er retour du vaisseau, on embauche le Trader s'il n'est pas encore en poste
+        self.vaisseau_revenu = True
+        self._embaucher_et_assigner_trader()
+
+        # --- CAS 1 : Urgence ("station_pleine") envoyée par le vaisseau ---
+        if self.demande_vidage_ship is not None:
+            place_dispo = max(0, limite_stock_75 - stock_actuel_hors_fuel)
+            a_vendre = max(0, self.quantite_a_liberer - place_dispo)
+
+            if a_vendre > 0 and ressources_vendables:
+                for res_name, qte in ressources_vendables.items():
+                    if a_vendre <= 0:
+                        break
+                    vente = min(qte, a_vendre)
+                    if vente > 0:
+                        self.sdk.sell_resource(self.station_id, res_name, vente)
+                        self.log(f"Vente d'urgence de {vente} {res_name} pour libérer de la place au vaisseau.")
+                        a_vendre -= vente
+
+            self.msg.put(
+                type="place_liberee",
+                ship_id=self.demande_vidage_ship
+            )
+            self.log(f"Notification 'place_liberee' envoyée au Ship {self.demande_vidage_ship}.")
+            self.demande_vidage_ship = None
+            self.quantite_a_liberer = 0
+            return 1
+
+        # --- CAS 2 : Vente de routine dès que le vaisseau dépose des ressources ---
+        if ressources_vendables:
+            for res_name, qte in ressources_vendables.items():
+                if qte > 0:
+                    self.sdk.sell_resource(self.station_id, res_name, qte)
+                    self.log(f"Vente de routine : {qte} {res_name} vendus sur le marché.")
+
+        return 2
