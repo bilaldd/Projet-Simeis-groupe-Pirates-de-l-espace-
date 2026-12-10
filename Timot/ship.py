@@ -195,6 +195,7 @@ class Ship(GameActor):
                             continue
 
             # --- E. DEMANDE D'UPGRADE ET DU "GO" À L'UPGRADER ---
+
             if not getattr(self, "go_upgrader", False):
                 if not getattr(self, "attente_upgrader", False):
                     # Construction de la liste `priorities` attendue par Upgrader._select_safe_ship
