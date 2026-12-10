@@ -4,7 +4,6 @@ import time
 import queue
 import threading
 
-
 class GameActor(threading.Thread):
     def __init__(self, msg):
         threading.Thread.__init__(self)
