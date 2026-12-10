@@ -1,0 +1,26 @@
+10/12/2026 15:24:23| Init ship
+10/12/2026 15:24:23| Pilote 2226474273 embauché et assigné au vaisseau !
+10/12/2026 15:24:24| ship-7568978247404016371 > { "cible": "upgrader", "priorities": [{ "id": 14422986563533221645, "kind": "ship", "level": 10 }, { "id": 60618695241700277, "kind": "ship", "level": 3 }, { "id": 14662845413388564945, "kind": "ship", "level": 1 }], "ship_id": 7568978247404016371, "station_id": 57437, "type": "upgrade_request" }
+10/12/2026 15:24:24| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 15:24:26| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 15:24:28| ship-7568978247404016371 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 15:24:34| Error: Cannot extract because the ship doesn't have the required module 
+#####
+Traceback: 
+ Traceback (most recent call last):
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\game.py", line 18, in run
+    nsleep = self.loop()
+             ^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\ship.py", line 302, in loop
+    self.sdk.start_extraction(self.ship_id)
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 246, in start_extraction
+    return self.post(f"/ship/{ship_id}/extraction/start")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 68, in post
+    return self.api(*args, method="POST", body=body, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 60, in api
+    raise SimeisError(err)
+sdk.SimeisError: Cannot extract because the ship doesn't have the required module
+ 
+#####

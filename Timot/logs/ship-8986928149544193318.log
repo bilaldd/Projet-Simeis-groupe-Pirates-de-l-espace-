@@ -1,0 +1,10 @@
+10/12/2026 15:49:29| Init ship
+10/12/2026 15:49:30| Module 'miner' acheté et installé sur le vaisseau !
+10/12/2026 15:49:30| Pilote 680562145 embauché et assigné !
+10/12/2026 15:49:31| Opérateur 4218974061 embauché et assigné au module 1 !
+10/12/2026 15:49:31| ship-8986928149544193318 > { "cible": "upgrader", "priorities": [{ "id": 14422986563533221645, "kind": "ship", "level": 10 }, { "id": 60618695241700277, "kind": "ship", "level": 3 }, { "id": 3677939372535408312, "kind": "ship", "level": 1 }], "ship_id": 8986928149544193318, "station_id": 57437, "type": "upgrade_request" }
+10/12/2026 15:49:31| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 15:49:32| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 15:49:35| ship-8986928149544193318 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 15:49:40| Extraction lancée sur la planète...
+10/12/2026 15:49:45| ship-8986928149544193318 > { "ship_message": "Retour \u00e0 la station" }

@@ -1,0 +1,44 @@
+10/12/2026 15:20:31| Init ship
+10/12/2026 15:20:31| Pilote 2172172927 embauché et assigné au vaisseau !
+10/12/2026 15:20:32| ship-4460390491568984594 > { "cible": "upgrader", "priorities": [{ "id": 14422986563533221645, "kind": "ship", "level": 10 }, { "id": 60618695241700277, "kind": "ship", "level": 3 }, { "id": 7539731532033245014, "kind": "ship", "level": 1 }], "ship_id": 4460390491568984594, "station_id": 57437, "type": "upgrade_request" }
+10/12/2026 15:20:32| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 15:20:34| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 15:20:36| Error: HTTP Error 400: Bad Request 
+#####
+Traceback: 
+ Traceback (most recent call last):
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\game.py", line 18, in run
+    nsleep = self.loop()
+             ^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\ship.py", line 267, in loop
+    cout_aller = self.sdk.compute_travel_cost(station_pos, cible_pos, ship["stats"], cargo_perc)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 148, in compute_travel_cost
+    return self.post("/calc/navigation", body={
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 68, in post
+    return self.api(*args, method="POST", body=body, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 55, in api
+    reply = urllib.request.urlopen(req, timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\braha\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+ 
+#####

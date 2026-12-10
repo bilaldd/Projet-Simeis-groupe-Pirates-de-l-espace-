@@ -1,0 +1,41 @@
+10/12/2026 15:58:26| Init ship
+10/12/2026 15:58:26| Module 'miner' acheté et installé sur le vaisseau !
+10/12/2026 15:58:27| Pilote 740212063 embauché et assigné !
+10/12/2026 15:58:27| Opérateur 912293622 embauché et assigné au module 1 !
+10/12/2026 15:58:27| ship-4619181194283290731 > { "cible": "upgrader", "priorities": [{ "id": 14422986563533221645, "kind": "ship", "level": 10 }, { "id": 60618695241700277, "kind": "ship", "level": 3 }, { "id": 3628472208687008462, "kind": "ship", "level": 1 }], "ship_id": 4619181194283290731, "station_id": 57437, "type": "upgrade_request" }
+10/12/2026 15:58:27| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 15:58:29| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 15:58:31| ship-4619181194283290731 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 15:58:37| Extraction lancée sur la planète...
+10/12/2026 15:58:41| ship-4619181194283290731 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 15:59:02| Fin de boucle : 30.62s | Coût = 4905.94 (Fuel: 132.96, Coque: 4.83, Salaires: 4768.15) | Variation solde: -4617.66
+10/12/2026 15:59:02| ship-4619181194283290731 > { "cout_total": 4905.94, "details": { "coque": 4.83, "fuel": 132.96, "salaires": 4768.15 }, "ship_id": 4619181194283290731, "temps_sec": 30.62, "type": "bilan_boucle", "variation_solde": -4617.66 }
+10/12/2026 15:59:03| +100 fuel ajouté en réserve station (100.0/1500)
+10/12/2026 15:59:04| ship-4619181194283290731 > { "cible": "upgrader", "priorities": [{ "id": 14422986563533221645, "kind": "ship", "level": 10 }, { "id": 60618695241700277, "kind": "ship", "level": 3 }, { "id": 5327432697418446424, "kind": "ship", "level": 1 }], "ship_id": 4619181194283290731, "station_id": 57437, "type": "upgrade_request" }
+10/12/2026 15:59:04| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 15:59:06| +100 fuel ajouté en réserve station (200.0/1500)
+10/12/2026 15:59:06| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 15:59:08| +100 fuel ajouté en réserve station (300.0/1500)
+10/12/2026 15:59:09| ship-4619181194283290731 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 15:59:15| Extraction lancée sur la planète...
+10/12/2026 15:59:17| Error: This player lost the game and cannot play anymore 
+#####
+Traceback: 
+ Traceback (most recent call last):
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\game.py", line 18, in run
+    nsleep = self.loop()
+             ^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\ship.py", line 40, in loop
+    ship = self.sdk.get_ship_status(self.ship_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 113, in get_ship_status
+    return self.get(f"/ship/{ship_id}")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 65, in get
+    return self.api(*args, method="GET", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 60, in api
+    raise SimeisError(err)
+sdk.SimeisError: This player lost the game and cannot play anymore
+ 
+#####

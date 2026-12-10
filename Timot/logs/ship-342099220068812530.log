@@ -1,0 +1,99 @@
+10/12/2026 16:08:26| Init ship
+10/12/2026 16:08:27| Module 'miner' acheté et installé sur le vaisseau !
+10/12/2026 16:08:27| Pilote 1861552255 embauché et assigné !
+10/12/2026 16:08:27| Opérateur 819888123 embauché et assigné au module 1 !
+10/12/2026 16:08:27| ship-342099220068812530 > { "cible": "upgrader", "priorities": [{ "id": 14518493993350403394, "kind": "ship", "level": 10 }, { "id": 1438134458218047399, "kind": "ship", "level": 3 }, { "id": 965595236233274795, "kind": "ship", "level": 1 }], "ship_id": 342099220068812530, "station_id": 2231, "type": "upgrade_request" }
+10/12/2026 16:08:27| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 16:08:29| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 16:08:32| ship-342099220068812530 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 16:08:37| Extraction lancée sur la planète...
+10/12/2026 16:08:42| ship-342099220068812530 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 16:09:02| Fin de boucle : 30.83s | Coût = 253.4 (Fuel: 125.33, Coque: 4.91, Salaires: 123.17) | Variation solde: -166.29
+10/12/2026 16:09:02| ship-342099220068812530 > { "cout_total": 253.4, "details": { "coque": 4.91, "fuel": 125.33, "salaires": 123.17 }, "ship_id": 342099220068812530, "temps_sec": 30.83, "type": "bilan_boucle", "variation_solde": -166.29 }
+10/12/2026 16:09:02| Attente de l'arrivée du Trader en station avant réparation...
+10/12/2026 16:09:05| +100 fuel ajouté en réserve station (100.0/1500)
+10/12/2026 16:09:05| ship-342099220068812530 > { "ship_id": 342099220068812530, "type": "cargo_depose" }
+10/12/2026 16:09:06| ship-342099220068812530 > { "cible": "upgrader", "priorities": [{ "id": 14518493993350403394, "kind": "ship", "level": 10 }, { "id": 1438134458218047399, "kind": "ship", "level": 3 }, { "id": 965595236233274795, "kind": "ship", "level": 1 }], "ship_id": 342099220068812530, "station_id": 2231, "type": "upgrade_request" }
+10/12/2026 16:09:06| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 16:09:08| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 16:09:11| ship-342099220068812530 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 16:09:16| Extraction lancée sur la planète...
+10/12/2026 16:09:21| ship-342099220068812530 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 16:09:41| Fin de boucle : 30.67s | Coût = 347.75 (Fuel: 129.5, Coque: 4.48, Salaires: 213.77) | Variation solde: -326.05
+10/12/2026 16:09:41| ship-342099220068812530 > { "cout_total": 347.75, "details": { "coque": 4.48, "fuel": 129.5, "salaires": 213.77 }, "ship_id": 342099220068812530, "temps_sec": 30.67, "type": "bilan_boucle", "variation_solde": -326.05 }
+10/12/2026 16:09:43| +100 fuel ajouté en réserve station (178.58570440224003/1500)
+10/12/2026 16:09:43| ship-342099220068812530 > { "ship_id": 342099220068812530, "type": "cargo_depose" }
+10/12/2026 16:09:43| ship-342099220068812530 > { "cible": "upgrader", "priorities": [{ "id": 14518493993350403394, "kind": "ship", "level": 10 }, { "id": 1438134458218047399, "kind": "ship", "level": 3 }, { "id": 965595236233274795, "kind": "ship", "level": 1 }], "ship_id": 342099220068812530, "station_id": 2231, "type": "upgrade_request" }
+10/12/2026 16:09:43| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 16:09:45| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 16:09:48| ship-342099220068812530 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 16:09:54| Extraction lancée sur la planète...
+10/12/2026 16:09:58| ship-342099220068812530 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 16:10:19| Fin de boucle : 30.69s | Coût = 356.38 (Fuel: 138.03, Coque: 4.44, Salaires: 213.91) | Variation solde: -401.26
+10/12/2026 16:10:19| ship-342099220068812530 > { "cout_total": 356.38, "details": { "coque": 4.44, "fuel": 138.03, "salaires": 213.91 }, "ship_id": 342099220068812530, "temps_sec": 30.69, "type": "bilan_boucle", "variation_solde": -401.26 }
+10/12/2026 16:10:20| +100 fuel ajouté en réserve station (257.37855660336004/1500)
+10/12/2026 16:10:20| ship-342099220068812530 > { "ship_id": 342099220068812530, "type": "cargo_depose" }
+10/12/2026 16:10:21| ship-342099220068812530 > { "cible": "upgrader", "priorities": [{ "id": 14518493993350403394, "kind": "ship", "level": 10 }, { "id": 1438134458218047399, "kind": "ship", "level": 3 }, { "id": 965595236233274795, "kind": "ship", "level": 1 }], "ship_id": 342099220068812530, "station_id": 2231, "type": "upgrade_request" }
+10/12/2026 16:10:21| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 16:10:23| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 16:10:25| ship-342099220068812530 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 16:10:31| Extraction lancée sur la planète...
+10/12/2026 16:10:36| ship-342099220068812530 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 16:10:56| Fin de boucle : 30.7s | Coût = 352.61 (Fuel: 134.61, Coque: 4.02, Salaires: 213.98) | Variation solde: -475.24
+10/12/2026 16:10:56| ship-342099220068812530 > { "cout_total": 352.61, "details": { "coque": 4.02, "fuel": 134.61, "salaires": 213.98 }, "ship_id": 342099220068812530, "temps_sec": 30.7, "type": "bilan_boucle", "variation_solde": -475.24 }
+10/12/2026 16:10:57| +100 fuel ajouté en réserve station (336.17140880448005/1500)
+10/12/2026 16:10:58| ship-342099220068812530 > { "ship_id": 342099220068812530, "type": "cargo_depose" }
+10/12/2026 16:10:58| ship-342099220068812530 > { "cible": "upgrader", "priorities": [{ "id": 14518493993350403394, "kind": "ship", "level": 10 }, { "id": 1438134458218047399, "kind": "ship", "level": 3 }, { "id": 965595236233274795, "kind": "ship", "level": 1 }], "ship_id": 342099220068812530, "station_id": 2231, "type": "upgrade_request" }
+10/12/2026 16:10:58| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 16:11:00| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 16:11:03| ship-342099220068812530 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 16:11:08| Extraction lancée sur la planète...
+10/12/2026 16:11:13| ship-342099220068812530 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 16:11:34| Fin de boucle : 30.7s | Coût = 364.69 (Fuel: 146.1, Coque: 4.6, Salaires: 213.98) | Variation solde: -549.49
+10/12/2026 16:11:34| ship-342099220068812530 > { "cout_total": 364.69, "details": { "coque": 4.6, "fuel": 146.1, "salaires": 213.98 }, "ship_id": 342099220068812530, "temps_sec": 30.7, "type": "bilan_boucle", "variation_solde": -549.49 }
+10/12/2026 16:11:35| +100 fuel ajouté en réserve station (414.96426100560006/1500)
+10/12/2026 16:11:35| ship-342099220068812530 > { "ship_id": 342099220068812530, "type": "cargo_depose" }
+10/12/2026 16:11:36| ship-342099220068812530 > { "cible": "upgrader", "priorities": [{ "id": 14518493993350403394, "kind": "ship", "level": 10 }, { "id": 1438134458218047399, "kind": "ship", "level": 3 }, { "id": 965595236233274795, "kind": "ship", "level": 1 }], "ship_id": 342099220068812530, "station_id": 2231, "type": "upgrade_request" }
+10/12/2026 16:11:36| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 16:11:38| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 16:11:40| ship-342099220068812530 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 16:11:46| Extraction lancée sur la planète...
+10/12/2026 16:11:51| ship-342099220068812530 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 16:12:11| Fin de boucle : 30.66s | Coût = 348.22 (Fuel: 129.54, Coque: 4.99, Salaires: 213.7) | Variation solde: -622.89
+10/12/2026 16:12:11| ship-342099220068812530 > { "cout_total": 348.22, "details": { "coque": 4.99, "fuel": 129.54, "salaires": 213.7 }, "ship_id": 342099220068812530, "temps_sec": 30.66, "type": "bilan_boucle", "variation_solde": -622.89 }
+10/12/2026 16:12:12| +100 fuel ajouté en réserve station (493.7571132067201/1500)
+10/12/2026 16:12:13| ship-342099220068812530 > { "ship_id": 342099220068812530, "type": "cargo_depose" }
+10/12/2026 16:12:13| ship-342099220068812530 > { "cible": "upgrader", "priorities": [{ "id": 14518493993350403394, "kind": "ship", "level": 10 }, { "id": 1438134458218047399, "kind": "ship", "level": 3 }, { "id": 965595236233274795, "kind": "ship", "level": 1 }], "ship_id": 342099220068812530, "station_id": 2231, "type": "upgrade_request" }
+10/12/2026 16:12:13| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 16:12:15| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 16:12:18| ship-342099220068812530 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 16:12:23| Extraction lancée sur la planète...
+10/12/2026 16:12:28| ship-342099220068812530 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 16:12:48| Fin de boucle : 30.64s | Coût = 355.59 (Fuel: 137.42, Coque: 4.61, Salaires: 213.56) | Variation solde: -696.57
+10/12/2026 16:12:48| ship-342099220068812530 > { "cout_total": 355.59, "details": { "coque": 4.61, "fuel": 137.42, "salaires": 213.56 }, "ship_id": 342099220068812530, "temps_sec": 30.64, "type": "bilan_boucle", "variation_solde": -696.57 }
+10/12/2026 16:12:49| +100 fuel ajouté en réserve station (572.5499654078401/1500)
+10/12/2026 16:12:50| ship-342099220068812530 > { "ship_id": 342099220068812530, "type": "cargo_depose" }
+10/12/2026 16:12:50| ship-342099220068812530 > { "cible": "upgrader", "priorities": [{ "id": 14518493993350403394, "kind": "ship", "level": 10 }, { "id": 1438134458218047399, "kind": "ship", "level": 3 }, { "id": 965595236233274795, "kind": "ship", "level": 1 }], "ship_id": 342099220068812530, "station_id": 2231, "type": "upgrade_request" }
+10/12/2026 16:12:50| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 16:12:52| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 16:12:56| ship-342099220068812530 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 16:13:01| Extraction lancée sur la planète...
+10/12/2026 16:13:06| ship-342099220068812530 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 16:13:26| Fin de boucle : 30.57s | Coût = 322.34 (Fuel: 104.67, Coque: 4.59, Salaires: 213.07) | Variation solde: -769.61
+10/12/2026 16:13:26| ship-342099220068812530 > { "cout_total": 322.34, "details": { "coque": 4.59, "fuel": 104.67, "salaires": 213.07 }, "ship_id": 342099220068812530, "temps_sec": 30.57, "type": "bilan_boucle", "variation_solde": -769.61 }
+10/12/2026 16:13:28| +100 fuel ajouté en réserve station (651.3428176089601/1500)
+10/12/2026 16:13:28| ship-342099220068812530 > { "ship_id": 342099220068812530, "type": "cargo_depose" }
+10/12/2026 16:13:28| ship-342099220068812530 > { "cible": "upgrader", "priorities": [{ "id": 14518493993350403394, "kind": "ship", "level": 10 }, { "id": 1438134458218047399, "kind": "ship", "level": 3 }, { "id": 6090110978778305752, "kind": "ship", "level": 1 }], "ship_id": 342099220068812530, "station_id": 2231, "type": "upgrade_request" }
+10/12/2026 16:13:28| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 16:13:30| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 16:13:33| ship-342099220068812530 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 16:13:39| Extraction lancée sur la planète...
+10/12/2026 16:13:44| ship-342099220068812530 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 16:14:04| Fin de boucle : 31.61s | Coût = 349.81 (Fuel: 124.65, Coque: 4.83, Salaires: 220.32) | Variation solde: -872.1
+10/12/2026 16:14:04| ship-342099220068812530 > { "cout_total": 349.81, "details": { "coque": 4.83, "fuel": 124.65, "salaires": 220.32 }, "ship_id": 342099220068812530, "temps_sec": 31.61, "type": "bilan_boucle", "variation_solde": -872.1 }
+10/12/2026 16:14:06| +100 fuel ajouté en réserve station (730.1356698100801/1500)
+10/12/2026 16:14:06| ship-342099220068812530 > { "ship_id": 342099220068812530, "type": "cargo_depose" }
+10/12/2026 16:14:07| ship-342099220068812530 > { "cible": "upgrader", "priorities": [{ "id": 14518493993350403394, "kind": "ship", "level": 10 }, { "id": 1438134458218047399, "kind": "ship", "level": 3 }, { "id": 6090110978778305752, "kind": "ship", "level": 1 }], "ship_id": 342099220068812530, "station_id": 2231, "type": "upgrade_request" }
+10/12/2026 16:14:07| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 16:14:08| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 16:14:11| ship-342099220068812530 > { "ship_message": "En route vers la plan\u00e8te" }

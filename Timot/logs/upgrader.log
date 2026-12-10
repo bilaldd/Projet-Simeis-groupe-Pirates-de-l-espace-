@@ -1,0 +1,86 @@
+10/12/2026 15:13:09| Init upgrader
+10/12/2026 15:13:12| Error: 'duration' 
+#####
+Traceback: 
+ Traceback (most recent call last):
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\game.py", line 22, in run
+    self.handle_message(src, msg)
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\upgrader.py", line 25, in handle_message
+    self._handle_upgrade_request(src, msg)
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\upgrader.py", line 46, in _handle_upgrade_request
+    selected, round_trip = self._select_safe_ship(
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\upgrader.py", line 102, in _select_safe_ship
+    round_trip = self._round_trip_cost(station_id, ship_id)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\upgrader.py", line 150, in _round_trip_cost
+    outward = self._navigation_cost(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\upgrader.py", line 180, in _navigation_cost
+    "duration": float(costs["duration"]),
+                      ~~~~~^^^^^^^^^^^^
+KeyError: 'duration'
+ 
+#####
+10/12/2026 15:20:31| Init upgrader
+10/12/2026 15:20:34| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 15:20:34| upgrader > { "cible": "ship-4460390491568984594", "ship_id": 4460390491568984594, "type": "ship_can_depart" }
+10/12/2026 15:24:23| Init upgrader
+10/12/2026 15:24:25| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 15:24:25| upgrader > { "cible": "ship-7568978247404016371", "ship_id": 7568978247404016371, "type": "ship_can_depart" }
+10/12/2026 15:27:25| Init upgrader
+10/12/2026 15:35:14| Init upgrader
+10/12/2026 15:37:35| Init upgrader
+10/12/2026 15:37:38| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 15:37:38| upgrader > { "cible": "ship-14025392395441264807", "ship_id": 14025392395441264807, "type": "ship_can_depart" }
+10/12/2026 15:40:37| Init upgrader
+10/12/2026 15:40:41| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 15:40:41| upgrader > { "cible": "ship-1069137658346346613", "ship_id": 1069137658346346613, "type": "ship_can_depart" }
+10/12/2026 15:41:14| Bilan reçu du Ship 1069137658346346613 : 30.68s | Coût = 272.2
+10/12/2026 15:45:26| Init upgrader
+10/12/2026 15:45:28| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 15:45:28| upgrader > { "cible": "ship-17047046051878570689", "ship_id": 17047046051878570689, "type": "ship_can_depart" }
+10/12/2026 15:46:02| Bilan reçu du Ship 17047046051878570689 : 30.73s | Coût = 263.95
+10/12/2026 15:49:29| Init upgrader
+10/12/2026 15:49:32| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 15:49:32| upgrader > { "cible": "ship-8986928149544193318", "ship_id": 8986928149544193318, "type": "ship_can_depart" }
+10/12/2026 15:52:05| Init upgrader
+10/12/2026 15:52:07| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 15:52:07| upgrader > { "cible": "ship-15815602969243028352", "ship_id": 15815602969243028352, "type": "ship_can_depart" }
+10/12/2026 15:52:41| Bilan reçu du Ship 15815602969243028352 : 30.68s | Coût = 267.31
+10/12/2026 15:58:26| Init upgrader
+10/12/2026 15:58:28| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 15:58:28| upgrader > { "cible": "ship-4619181194283290731", "ship_id": 4619181194283290731, "type": "ship_can_depart" }
+10/12/2026 15:59:02| Bilan reçu du Ship 4619181194283290731 : 30.62s | Coût = 4905.94
+10/12/2026 15:59:05| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 15:59:05| upgrader > { "cible": "ship-4619181194283290731", "ship_id": 4619181194283290731, "type": "ship_can_depart" }
+10/12/2026 16:08:26| Init upgrader
+10/12/2026 16:08:29| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 16:08:29| upgrader > { "cible": "ship-342099220068812530", "ship_id": 342099220068812530, "type": "ship_can_depart" }
+10/12/2026 16:09:02| Bilan reçu du Ship 342099220068812530 : 30.83s | Coût = 253.4
+10/12/2026 16:09:07| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 16:09:07| upgrader > { "cible": "ship-342099220068812530", "ship_id": 342099220068812530, "type": "ship_can_depart" }
+10/12/2026 16:09:41| Bilan reçu du Ship 342099220068812530 : 30.67s | Coût = 347.75
+10/12/2026 16:09:45| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 16:09:45| upgrader > { "cible": "ship-342099220068812530", "ship_id": 342099220068812530, "type": "ship_can_depart" }
+10/12/2026 16:10:19| Bilan reçu du Ship 342099220068812530 : 30.69s | Coût = 356.38
+10/12/2026 16:10:22| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 16:10:22| upgrader > { "cible": "ship-342099220068812530", "ship_id": 342099220068812530, "type": "ship_can_depart" }
+10/12/2026 16:10:56| Bilan reçu du Ship 342099220068812530 : 30.7s | Coût = 352.61
+10/12/2026 16:11:00| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 16:11:00| upgrader > { "cible": "ship-342099220068812530", "ship_id": 342099220068812530, "type": "ship_can_depart" }
+10/12/2026 16:11:34| Bilan reçu du Ship 342099220068812530 : 30.7s | Coût = 364.69
+10/12/2026 16:11:37| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 16:11:37| upgrader > { "cible": "ship-342099220068812530", "ship_id": 342099220068812530, "type": "ship_can_depart" }
+10/12/2026 16:12:11| Bilan reçu du Ship 342099220068812530 : 30.66s | Coût = 348.22
+10/12/2026 16:12:14| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 16:12:14| upgrader > { "cible": "ship-342099220068812530", "ship_id": 342099220068812530, "type": "ship_can_depart" }
+10/12/2026 16:12:48| Bilan reçu du Ship 342099220068812530 : 30.64s | Coût = 355.59
+10/12/2026 16:12:51| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 16:12:51| upgrader > { "cible": "ship-342099220068812530", "ship_id": 342099220068812530, "type": "ship_can_depart" }
+10/12/2026 16:13:26| Bilan reçu du Ship 342099220068812530 : 30.57s | Coût = 322.34
+10/12/2026 16:13:30| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 16:13:30| upgrader > { "cible": "ship-342099220068812530", "ship_id": 342099220068812530, "type": "ship_can_depart" }
+10/12/2026 16:14:04| Bilan reçu du Ship 342099220068812530 : 31.61s | Coût = 349.81
+10/12/2026 16:14:08| Aucun achat sûr : réserve aller-retour insuffisante
+10/12/2026 16:14:08| upgrader > { "cible": "ship-342099220068812530", "ship_id": 342099220068812530, "type": "ship_can_depart" }
