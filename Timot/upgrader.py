@@ -33,6 +33,8 @@ class Upgrader(GameActor):
     def _handle_upgrade_request(self, src, msg): 
         ship_id = msg.get("ship_id")
         station_id = msg.get("station_id")
+        speed_ship = float(msg.get("speed_ship", 0) or 0)
+
         
         # On verifie si le ship existe ou que la station existe car sinon rien ne fonctionne
         if ship_id is None or station_id is None:
@@ -40,10 +42,12 @@ class Upgrader(GameActor):
             return
         # On vérifie de faire le bon achat en appelant une fonction à la ligne 92
         selected, round_trip = self._select_safe_ship(
-            station_id,
-            ship_id,
-            msg.get("priorities", []),
-        )
+    station_id,
+    ship_id,
+    msg.get("priorities", []),
+    speed_ship,
+            )
+
         # Si le résultat est negatif et que les credits sont trop bas alors on préviens le ship de partir en ignorant l'upgrade
         if selected is None:
             self.log("Aucun achat sûr : réserve aller-retour insuffisante")
@@ -89,8 +93,8 @@ class Upgrader(GameActor):
             ship_id=ship_id,
         )
     #Fonction de verification des upgrades disponibles dans l'ordre de priorité établit
-    def _select_safe_ship(self, station_id, ship_id, priorities):
-        round_trip = self._round_trip_cost(station_id, ship_id)
+    def _select_safe_ship(self, station_id, ship_id, priorities, speed_ship):
+        round_trip = self._round_trip_cost(station_id, ship_id, speed_ship)
         available_ships = {
             ship["id"]: ship
             for ship in self.sdk.shop_list_ship(station_id)
@@ -132,9 +136,11 @@ class Upgrader(GameActor):
 
         return None, round_trip
     # Fonction de calcule du prix d'un aller-retour sur la première planète pour savoir si on peut se permettre d'acheter 
-    def _round_trip_cost(self, station_id, ship_id):
+    def _round_trip_cost(self, station_id, ship_id, speed_ship):
         station = self.sdk.get_station_status(station_id)
         ship = self.sdk.get_ship_status(ship_id)
+        ship_stats = dict(ship["stats"])
+        ship_stats["speed"] = speed_ship
         planets = self.sdk.scan_planets(station_id)
         #Si il ne trouve pas de planète
         if not planets:
@@ -143,13 +149,15 @@ class Upgrader(GameActor):
         outward = self._navigation_cost(
             station["position"],
             planets[0]["position"],
-            ship["stats"],
+            ship_stats,
+
             0,
         )
         homeward = self._navigation_cost(
             planets[0]["position"],
             station["position"],
-            ship["stats"],
+            ship_stats,
+
             100,
         )# Le calcule du temps et fuel
         duration = outward["duration"] + homeward["duration"]
