@@ -19,14 +19,16 @@ class Trader(GameActor):
         self.log("Init trader (en attente du 1er aller-retour du vaisseau)")
 
     def _embaucher_et_assigner_trader(self):
-        if not self.sdk.station_has_trader(self.station_id):
-            try:
-                reponse_embauche = self.sdk.hire_crew(self.station_id, "trader")
-                trader_id = reponse_embauche["id"]
-                self.sdk.assign_trader_to_station(self.station_id, trader_id)
-                self.log(f"1er aller-retour terminé ! Trader embauché (ID: {trader_id}) et assigné.")
-            except Exception as e:
-                self.log(f"Impossible d'embaucher le Trader pour l'instant ({e})")
+        if getattr(self, "trader_embauche", False):
+            return
+        try:
+            reponse_embauche = self.sdk.hire_crew(self.station_id, "trader")
+            trader_id = reponse_embauche["id"]
+            self.sdk.assign_trader_to_station(self.station_id, trader_id)
+            self.trader_embauche = True
+            self.log(f"1er aller-retour terminé ! Trader embauché (ID: {trader_id}) et assigné.")
+        except Exception as e:
+            self.log(f"Impossible d'embaucher le Trader pour l'instant ({e})")
 
     # Réception des messages envoyés par le Ship
     def handle_message(self, src, msg):
@@ -45,6 +47,7 @@ class Trader(GameActor):
                 f"Bilan reçu du Ship {msg.get('ship_id')} : "
                 f"Durée = {msg.get('temps_sec')}s | Coût = {msg.get('cout_total')}"
             )
+            self._embaucher_et_assigner_trader()
 
         # 2. Alerte du Ship s'il reste du cargo à bord (quota 75% atteint)
         elif msg_type == "station_pleine":
@@ -55,6 +58,19 @@ class Trader(GameActor):
                 f"Alerte reçue du Ship {self.demande_vidage_ship} : "
                 f"libération de {self.quantite_a_liberer} unités requise."
             )
+
+        # 3. Notification de dépôt de ressources : vente immédiate sans attendre la boucle
+        elif msg_type == "cargo_depose":
+            self.vaisseau_revenu = True
+            self._embaucher_et_assigner_trader()
+            if getattr(self, "trader_embauche", False):
+                station = self.sdk.get_station_status(self.station_id)
+                sta_res = station.get("cargo", {}).get("resources", {})
+                for res_name, qte in sta_res.items():
+                    if res_name not in ("fuel", "hull") and qte > 0:
+                        self.sdk.sell_resource(self.station_id, res_name, qte)
+                        self.log(f"Vente immédiate : {qte} {res_name} vendus !")
+
 
     # Boucle principale du Trader
     def loop(self):

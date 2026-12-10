@@ -1,0 +1,26 @@
+10/12/2026 15:37:35| Init ship
+10/12/2026 15:37:36| Module 'miner' acheté et installé sur le vaisseau !
+10/12/2026 15:37:36| Pilote 2046916136 embauché et assigné !
+10/12/2026 15:37:37| Opérateur 1255706722 embauché et assigné au module 1 !
+10/12/2026 15:37:37| ship-14025392395441264807 > { "cible": "upgrader", "priorities": [{ "id": 14422986563533221645, "kind": "ship", "level": 10 }, { "id": 60618695241700277, "kind": "ship", "level": 3 }, { "id": 4674916526862918394, "kind": "ship", "level": 1 }], "ship_id": 14025392395441264807, "station_id": 57437, "type": "upgrade_request" }
+10/12/2026 15:37:37| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 15:37:38| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 15:37:41| ship-14025392395441264807 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 15:37:46| Extraction lancée sur la planète...
+10/12/2026 15:37:51| ship-14025392395441264807 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 15:38:11| Error: 'wages' 
+#####
+Traceback: 
+ Traceback (most recent call last):
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\game.py", line 18, in run
+    nsleep = self.loop()
+             ^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\ship.py", line 78, in loop
+    wages_ship_sec = float(self.sdk.get_ship_wages_cost(self.ship_id))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 285, in get_ship_wages_cost
+    return self.get(f"/ship/{ship_id}/wages")["wages"]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'wages'
+ 
+#####

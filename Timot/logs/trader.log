@@ -1,0 +1,169 @@
+10/12/2026 15:13:09| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 15:20:31| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 15:24:23| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 15:27:25| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 15:27:40| Error: No player with this key exists in this game 
+#####
+Traceback: 
+ Traceback (most recent call last):
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\game.py", line 18, in run
+    nsleep = self.loop()
+             ^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\trader.py", line 61, in loop
+    station = self.sdk.get_station_status(self.station_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 116, in get_station_status
+    return self.get(f"/station/{sta}")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 65, in get
+    return self.api(*args, method="GET", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 60, in api
+    raise SimeisError(err)
+sdk.SimeisError: No player with this key exists in this game
+ 
+#####
+10/12/2026 15:35:14| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 15:37:35| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 15:40:37| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 15:41:14| Bilan reçu du Ship 1069137658346346613 : Durée = 30.68s | Coût = 272.2
+10/12/2026 15:45:26| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 15:46:02| Bilan reçu du Ship 17047046051878570689 : Durée = 30.73s | Coût = 263.95
+10/12/2026 15:46:02| 1er aller-retour terminé ! Trader embauché (ID: 647655422) et assigné.
+10/12/2026 15:46:04| 1er aller-retour terminé ! Trader embauché (ID: 3446962870) et assigné.
+10/12/2026 15:46:07| 1er aller-retour terminé ! Trader embauché (ID: 3926778444) et assigné.
+10/12/2026 15:46:09| 1er aller-retour terminé ! Trader embauché (ID: 559409049) et assigné.
+10/12/2026 15:46:12| 1er aller-retour terminé ! Trader embauché (ID: 771234751) et assigné.
+10/12/2026 15:46:14| 1er aller-retour terminé ! Trader embauché (ID: 4018005993) et assigné.
+10/12/2026 15:46:16| 1er aller-retour terminé ! Trader embauché (ID: 3034974985) et assigné.
+10/12/2026 15:46:19| 1er aller-retour terminé ! Trader embauché (ID: 3403738459) et assigné.
+10/12/2026 15:46:21| 1er aller-retour terminé ! Trader embauché (ID: 4112057607) et assigné.
+10/12/2026 15:46:24| 1er aller-retour terminé ! Trader embauché (ID: 2356437190) et assigné.
+10/12/2026 15:46:26| 1er aller-retour terminé ! Trader embauché (ID: 3555655206) et assigné.
+10/12/2026 15:46:29| 1er aller-retour terminé ! Trader embauché (ID: 1159573002) et assigné.
+10/12/2026 15:46:31| 1er aller-retour terminé ! Trader embauché (ID: 598523198) et assigné.
+10/12/2026 15:46:34| 1er aller-retour terminé ! Trader embauché (ID: 1846119239) et assigné.
+10/12/2026 15:46:36| 1er aller-retour terminé ! Trader embauché (ID: 923667249) et assigné.
+10/12/2026 15:46:39| 1er aller-retour terminé ! Trader embauché (ID: 1457804086) et assigné.
+10/12/2026 15:46:41| 1er aller-retour terminé ! Trader embauché (ID: 1486708372) et assigné.
+10/12/2026 15:46:44| 1er aller-retour terminé ! Trader embauché (ID: 1741808055) et assigné.
+10/12/2026 15:46:46| 1er aller-retour terminé ! Trader embauché (ID: 126182456) et assigné.
+10/12/2026 15:49:29| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 15:49:55| Error: No player with this key exists in this game 
+#####
+Traceback: 
+ Traceback (most recent call last):
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\game.py", line 18, in run
+    nsleep = self.loop()
+             ^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\trader.py", line 63, in loop
+    station = self.sdk.get_station_status(self.station_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 116, in get_station_status
+    return self.get(f"/station/{sta}")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 65, in get
+    return self.api(*args, method="GET", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 60, in api
+    raise SimeisError(err)
+sdk.SimeisError: No player with this key exists in this game
+ 
+#####
+10/12/2026 15:52:05| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 15:52:41| Bilan reçu du Ship 15815602969243028352 : Durée = 30.68s | Coût = 267.31
+10/12/2026 15:52:41| 1er aller-retour terminé ! Trader embauché (ID: 1292957638) et assigné.
+10/12/2026 15:52:43| 1er aller-retour terminé ! Trader embauché (ID: 1269393244) et assigné.
+10/12/2026 15:52:46| 1er aller-retour terminé ! Trader embauché (ID: 384218705) et assigné.
+10/12/2026 15:52:48| 1er aller-retour terminé ! Trader embauché (ID: 2718910239) et assigné.
+10/12/2026 15:52:51| 1er aller-retour terminé ! Trader embauché (ID: 2203336290) et assigné.
+10/12/2026 15:52:53| 1er aller-retour terminé ! Trader embauché (ID: 2440509332) et assigné.
+10/12/2026 15:52:56| 1er aller-retour terminé ! Trader embauché (ID: 2544189219) et assigné.
+10/12/2026 15:52:58| 1er aller-retour terminé ! Trader embauché (ID: 1147620131) et assigné.
+10/12/2026 15:53:01| 1er aller-retour terminé ! Trader embauché (ID: 3783555349) et assigné.
+10/12/2026 15:53:03| 1er aller-retour terminé ! Trader embauché (ID: 848301946) et assigné.
+10/12/2026 15:53:06| 1er aller-retour terminé ! Trader embauché (ID: 2645789595) et assigné.
+10/12/2026 15:53:08| 1er aller-retour terminé ! Trader embauché (ID: 3089645092) et assigné.
+10/12/2026 15:53:11| 1er aller-retour terminé ! Trader embauché (ID: 2088049558) et assigné.
+10/12/2026 15:53:13| 1er aller-retour terminé ! Trader embauché (ID: 1294745924) et assigné.
+10/12/2026 15:53:16| 1er aller-retour terminé ! Trader embauché (ID: 3444414759) et assigné.
+10/12/2026 15:53:18| 1er aller-retour terminé ! Trader embauché (ID: 3871124070) et assigné.
+10/12/2026 15:53:21| 1er aller-retour terminé ! Trader embauché (ID: 4286627319) et assigné.
+10/12/2026 15:53:23| 1er aller-retour terminé ! Trader embauché (ID: 1066017575) et assigné.
+10/12/2026 15:53:26| 1er aller-retour terminé ! Trader embauché (ID: 975183034) et assigné.
+10/12/2026 15:53:28| 1er aller-retour terminé ! Trader embauché (ID: 3145590560) et assigné.
+10/12/2026 15:53:31| 1er aller-retour terminé ! Trader embauché (ID: 3185275199) et assigné.
+10/12/2026 15:53:33| 1er aller-retour terminé ! Trader embauché (ID: 3163738799) et assigné.
+10/12/2026 15:53:36| 1er aller-retour terminé ! Trader embauché (ID: 971635209) et assigné.
+10/12/2026 15:53:38| 1er aller-retour terminé ! Trader embauché (ID: 2451473926) et assigné.
+10/12/2026 15:53:41| 1er aller-retour terminé ! Trader embauché (ID: 2899958427) et assigné.
+10/12/2026 15:53:43| 1er aller-retour terminé ! Trader embauché (ID: 533019189) et assigné.
+10/12/2026 15:53:46| 1er aller-retour terminé ! Trader embauché (ID: 2617173506) et assigné.
+10/12/2026 15:53:49| 1er aller-retour terminé ! Trader embauché (ID: 3676805131) et assigné.
+10/12/2026 15:53:51| 1er aller-retour terminé ! Trader embauché (ID: 4011880081) et assigné.
+10/12/2026 15:53:54| 1er aller-retour terminé ! Trader embauché (ID: 1812622902) et assigné.
+10/12/2026 15:53:56| 1er aller-retour terminé ! Trader embauché (ID: 2161845301) et assigné.
+10/12/2026 15:53:59| 1er aller-retour terminé ! Trader embauché (ID: 1643756112) et assigné.
+10/12/2026 15:54:01| 1er aller-retour terminé ! Trader embauché (ID: 4288758448) et assigné.
+10/12/2026 15:54:04| 1er aller-retour terminé ! Trader embauché (ID: 1995092883) et assigné.
+10/12/2026 15:54:06| 1er aller-retour terminé ! Trader embauché (ID: 4036513030) et assigné.
+10/12/2026 15:54:09| 1er aller-retour terminé ! Trader embauché (ID: 703433813) et assigné.
+10/12/2026 15:54:11| 1er aller-retour terminé ! Trader embauché (ID: 184917859) et assigné.
+10/12/2026 15:54:14| 1er aller-retour terminé ! Trader embauché (ID: 2785230851) et assigné.
+10/12/2026 15:54:16| 1er aller-retour terminé ! Trader embauché (ID: 2646359167) et assigné.
+10/12/2026 15:54:19| 1er aller-retour terminé ! Trader embauché (ID: 2557517557) et assigné.
+10/12/2026 15:54:21| 1er aller-retour terminé ! Trader embauché (ID: 3484585794) et assigné.
+10/12/2026 15:54:24| 1er aller-retour terminé ! Trader embauché (ID: 3907189923) et assigné.
+10/12/2026 15:54:26| 1er aller-retour terminé ! Trader embauché (ID: 2069934598) et assigné.
+10/12/2026 15:54:29| 1er aller-retour terminé ! Trader embauché (ID: 803997242) et assigné.
+10/12/2026 15:54:31| 1er aller-retour terminé ! Trader embauché (ID: 4284370799) et assigné.
+10/12/2026 15:54:34| 1er aller-retour terminé ! Trader embauché (ID: 1108550580) et assigné.
+10/12/2026 15:54:37| 1er aller-retour terminé ! Trader embauché (ID: 3035214389) et assigné.
+10/12/2026 15:54:39| 1er aller-retour terminé ! Trader embauché (ID: 2359925282) et assigné.
+10/12/2026 15:54:42| 1er aller-retour terminé ! Trader embauché (ID: 2840844564) et assigné.
+10/12/2026 15:54:44| 1er aller-retour terminé ! Trader embauché (ID: 990573505) et assigné.
+10/12/2026 15:54:47| 1er aller-retour terminé ! Trader embauché (ID: 3696187258) et assigné.
+10/12/2026 15:58:26| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 15:59:02| Bilan reçu du Ship 4619181194283290731 : Durée = 30.62s | Coût = 4905.94
+10/12/2026 15:59:02| 1er aller-retour terminé ! Trader embauché (ID: 2492487969) et assigné.
+10/12/2026 15:59:17| Error: No player with this key exists in this game 
+#####
+Traceback: 
+ Traceback (most recent call last):
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\game.py", line 18, in run
+    nsleep = self.loop()
+             ^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\trader.py", line 65, in loop
+    station = self.sdk.get_station_status(self.station_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 116, in get_station_status
+    return self.get(f"/station/{sta}")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 65, in get
+    return self.api(*args, method="GET", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 60, in api
+    raise SimeisError(err)
+sdk.SimeisError: No player with this key exists in this game
+ 
+#####
+10/12/2026 16:08:26| Init trader (en attente du 1er aller-retour du vaisseau)
+10/12/2026 16:09:02| Bilan reçu du Ship 342099220068812530 : Durée = 30.83s | Coût = 253.4
+10/12/2026 16:09:03| 1er aller-retour terminé ! Trader embauché (ID: 3995259122) et assigné.
+10/12/2026 16:09:05| Vente immédiate : 86.95652173913044 iron vendus !
+10/12/2026 16:09:41| Bilan reçu du Ship 342099220068812530 : Durée = 30.67s | Coût = 347.75
+10/12/2026 16:09:43| Vente immédiate : 86.95652173913075 iron vendus !
+10/12/2026 16:10:19| Bilan reçu du Ship 342099220068812530 : Durée = 30.69s | Coût = 356.38
+10/12/2026 16:10:21| Vente immédiate : 86.95652173913075 iron vendus !
+10/12/2026 16:10:56| Bilan reçu du Ship 342099220068812530 : Durée = 30.7s | Coût = 352.61
+10/12/2026 16:10:58| Vente immédiate : 86.95652173913008 iron vendus !
+10/12/2026 16:11:34| Bilan reçu du Ship 342099220068812530 : Durée = 30.7s | Coût = 364.69
+10/12/2026 16:11:35| Vente immédiate : 86.95652173913048 iron vendus !
+10/12/2026 16:12:11| Bilan reçu du Ship 342099220068812530 : Durée = 30.66s | Coût = 348.22
+10/12/2026 16:12:13| Vente immédiate : 86.9565217391304 iron vendus !
+10/12/2026 16:12:48| Bilan reçu du Ship 342099220068812530 : Durée = 30.64s | Coût = 355.59
+10/12/2026 16:12:50| Vente immédiate : 86.95652173913052 iron vendus !
+10/12/2026 16:13:26| Bilan reçu du Ship 342099220068812530 : Durée = 30.57s | Coût = 322.34
+10/12/2026 16:13:28| Vente immédiate : 86.95652173913048 iron vendus !
+10/12/2026 16:14:04| Bilan reçu du Ship 342099220068812530 : Durée = 31.61s | Coût = 349.81
+10/12/2026 16:14:06| Vente immédiate : 86.95652173913068 iron vendus !

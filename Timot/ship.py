@@ -75,7 +75,13 @@ class Ship(GameActor):
                 cout_hull = hull_abime * prix_hull
 
                 all_wages = self.sdk.get_all_wages()
-                wages_ship_sec = float(self.sdk.get_ship_wages_cost(self.ship_id))
+                wages_ship_sec = sum(
+                    float(info["wage"])
+                    for info in all_wages.values()
+                    if isinstance(info, dict)
+                    and info.get("assigned_on") == "ship"
+                    and info.get("assigned_id") == self.ship_id
+                )
                 wages_trader_sec = sum(
                     float(info["wage"])
                     for info in all_wages.values()
@@ -83,6 +89,7 @@ class Ship(GameActor):
                     and info.get("crew_type") == "trader"
                     and info.get("assigned_id") == self.station_id
                 )
+
 
                 cout_salaires = (wages_ship_sec + wages_trader_sec) * temps_boucle
 
@@ -110,28 +117,45 @@ class Ship(GameActor):
                 )
                 self.en_mission = False
 
+           # Vérification fiable de la présence d'un Trader en station (compatible crew_type et member_type)
+            a_un_trader = any(
+                str(c.get("crew_type") or c.get("member_type") or "").lower() == "trader"
+                for c in station.get("crew", {}).values()
+            )
+
             # --- A. RÉPARATION DIRECTE ---
             if ship.get("hull_decay", 0) > 0:
+                if not a_un_trader:
+                    self.log("Attente de l'arrivée du Trader en station avant réparation...")
+                    return 1
                 self.sdk.buy_hull_for_repair(self.station_id, self.ship_id)
                 self.sdk.repair_ship(self.station_id, self.ship_id)
 
-            # --- B. CARBURANT + 1% BONUS STATION (max 15% de la station) ---
+            # --- B. CARBURANT + 1% BONUS STATION (1 seule fois par retour, max 15% de la station) ---
             if ship["fuel_tank"] < ship["fuel_tank_capacity"]:
+                if not a_un_trader:
+                    self.log("Attente de l'arrivée du Trader en station avant ravitaillement...")
+                    return 1
                 self.sdk.buy_fuel_for_refuel(self.station_id, self.ship_id)
                 self.sdk.refuel_ship(self.station_id, self.ship_id)
 
-                station = self.sdk.get_station_status(self.station_id)
-                sta_cargo = station.get("cargo", {})
-                sta_cap = sta_cargo.get("capacity", 0)
-                fuel_actuel_sta = sta_cargo.get("resources", {}).get("fuel", 0)
-                limite_fuel_sta = int(sta_cap * 0.15)
+                if not getattr(self, "bonus_fuel_fait", False):
+                    station = self.sdk.get_station_status(self.station_id)
+                    sta_cargo = station.get("cargo", {})
+                    sta_cap = sta_cargo.get("capacity", 0)
+                    fuel_actuel_sta = sta_cargo.get("resources", {}).get("fuel", 0)
+                    limite_fuel_sta = int(sta_cap * 0.15)
 
-                if sta_cap > 0 and fuel_actuel_sta < limite_fuel_sta:
-                    bonus_1_pourcent = max(1, int(sta_cap * 0.01))
-                    a_acheter = min(bonus_1_pourcent, limite_fuel_sta - fuel_actuel_sta)
-                    if a_acheter > 0:
-                        self.sdk.buy_resource(self.station_id, "fuel", a_acheter)
-                        self.log(f"+{a_acheter} fuel ajouté en réserve station ({fuel_actuel_sta + a_acheter}/{limite_fuel_sta})")
+                    if sta_cap > 0 and fuel_actuel_sta < limite_fuel_sta:
+                        bonus_1_pourcent = max(1, int(sta_cap * 0.01))
+                        a_acheter = min(bonus_1_pourcent, limite_fuel_sta - fuel_actuel_sta)
+                        if a_acheter > 0:
+                            self.sdk.buy_resource(self.station_id, "fuel", a_acheter)
+                            self.log(f"+{a_acheter} fuel ajouté en réserve station ({fuel_actuel_sta + a_acheter}/{limite_fuel_sta})")
+                    self.bonus_fuel_fait = True
+
+
+
 
             # --- C. DÉCHARGEMENT DU CARGO (75% stock / 15% fuel / 10% vide) ---
             ship = self.sdk.get_ship_status(self.ship_id)
@@ -148,6 +172,7 @@ class Ship(GameActor):
                 limite_stock_75 = int(sta_cap * 0.75)
                 place_dispo_stock = max(0, limite_stock_75 - stock_actuel_hors_fuel)
 
+                depot_total = 0
                 for res_name, qte in ressources_a_vider.items():
                     if place_dispo_stock <= 0:
                         break
@@ -155,6 +180,11 @@ class Ship(GameActor):
                     if depot > 0:
                         self.sdk.unload(self.station_id, self.ship_id, res_name, depot)
                         place_dispo_stock -= depot
+                        depot_total += depot
+
+                # Si on a déposé des ressources, on prévient immédiatement le Trader pour qu'il vende sans attendre
+                if depot_total > 0:
+                    self.msg.put(type="cargo_depose", ship_id=self.ship_id)
 
                 ship = self.sdk.get_ship_status(self.ship_id)
                 cargo_restant = {k: v for k, v in ship.get("cargo", {}).get("resources", {}).items() if v > 0}
@@ -175,7 +205,25 @@ class Ship(GameActor):
                         self.place_liberee = False
                         return 0.5
 
-            # --- D. AFFECTATION (ET EMBAUCHE SI MANQUANT) DE L'ÉQUIPAGE ---
+
+              # --- D. ÉQUIPEMENT DE BASE (Module) & AFFECTATION ÉQUIPAGE ---
+            if len(ship.get("modules", {})) == 0:
+                try:
+                    shop_mods = self.sdk.shop_list_modules(self.station_id)
+                    mods_dispo = shop_mods.get("modules", shop_mods)
+                    mod_type = next(
+                        (m for m in mods_dispo if "min" in str(m).lower() or "extract" in str(m).lower() or "drill" in str(m).lower()),
+                        list(mods_dispo)[0] if isinstance(mods_dispo, dict) else mods_dispo[0]
+                    )
+                    if isinstance(mod_type, dict):
+                        mod_type = mod_type.get("type") or mod_type.get("name") or mod_type.get("id")
+                    self.sdk.buy_module_on_ship(self.station_id, self.ship_id, mod_type)
+                    self.log(f"Module '{mod_type}' acheté et installé sur le vaisseau !")
+                    ship = self.sdk.get_ship_status(self.ship_id)
+                except Exception as e:
+                    self.log(f"Impossible d'acheter le module ({e})")
+                    return 2
+
             station = self.sdk.get_station_status(self.station_id)
             crew_station = station.get("crew", {})
             modules_ship = ship.get("modules", {})
@@ -196,41 +244,32 @@ class Ship(GameActor):
                         except Exception:
                             continue
 
-            # 2. Vérifier si le vaisseau a maintenant une vitesse (un pilote)
+            # 2. Vérifier pilote (vitesse > 0) et opérateurs sur les modules
             ship = self.sdk.get_ship_status(self.ship_id)
             speed = float(ship.get("stats", {}).get("speed", 0) or 0)
-
             if speed <= 0:
                 try:
-                    # Aucun pilote en station -> on en embauche un et on l'assigne !
                     pilote = self.sdk.hire_crew(self.station_id, "pilot")
                     self.sdk.assign_crew_to_ship(self.station_id, self.ship_id, pilote["id"], "pilot")
-                    self.log(f"Pilote {pilote['id']} embauché et assigné au vaisseau !")
-
-                    # Si le vaisseau a des modules (ex: laser de minage), on embauche aussi un opérateur
-                    for mod_id in ship.get("modules", {}):
-                        try:
-                            op = self.sdk.hire_crew(self.station_id, "operator")
-                            self.sdk.assign_crew_to_ship(self.station_id, self.ship_id, op["id"], mod_id)
-                            self.log(f"Opérateur {op['id']} embauché et assigné au module {mod_id} !")
-                        except Exception:
-                            pass
-                    return 0.5  # On relance la boucle immédiatement pour décoller
+                    self.log(f"Pilote {pilote['id']} embauché et assigné !")
                 except Exception as e:
-                    self.log(f"Impossible d'embaucher un pilote ({e})")
+                    self.log(f"Attente pilote ({e})")
                     return 2
 
-
-            if speed <= 0:
-                self.log("Attente d'un pilote actif : vitesse du vaisseau = 0")
-                return 2
-
-            # --- E. DEMANDE D'UPGRADE ET DU "GO" À L'UPGRADER ---
-
+            # Vérifier que chaque module du vaisseau possède bien un opérateur
+            crew_ship = ship.get("crew", {})
+            roles_occupes = [str(c.get("role", c.get("assigned_id", ""))) for c in crew_ship.values()]
+            for mod_id in ship.get("modules", {}):
+                if str(mod_id) not in roles_occupes:
+                    try:
+                        op = self.sdk.hire_crew(self.station_id, "operator")
+                        self.sdk.assign_crew_to_ship(self.station_id, self.ship_id, op["id"], mod_id)
+                        self.log(f"Opérateur {op['id']} embauché et assigné au module {mod_id} !")
+                    except Exception:
+                        pass
+    # --- E. DEMANDE D'UPGRADE ET DU "GO" À L'UPGRADER ---
             if not getattr(self, "go_upgrader", False):
                 if not getattr(self, "attente_upgrader", False):
-                    # Construction de la liste `priorities` attendue par Upgrader._select_safe_ship
-                    # Triée du meilleur vaisseau (plus haut rang) au moins cher
                     shop_ships = self.sdk.shop_list_ship(self.station_id)
                     priorities = [
                         {
@@ -244,7 +283,7 @@ class Ship(GameActor):
                     self.msg.put(
                         type="upgrade_request",
                         cible="upgrader",
-                                                ship_id=self.ship_id,
+                        ship_id=self.ship_id,
                         station_id=self.station_id,
                         priorities=priorities
                     )
@@ -252,7 +291,9 @@ class Ship(GameActor):
                     self.log("Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...")
                 return 1
 
-            # --- F. NAVIGATION PRÉDICTIVE & TOP DÉPART CHRONO ---
+
+
+        # --- F. NAVIGATION PRÉDICTIVE & TOP DÉPART CHRONO ---
             ship = self.sdk.get_ship_status(self.ship_id)
             planetes = self.sdk.scan_planets(self.station_id)
             if not planetes:
@@ -261,15 +302,18 @@ class Ship(GameActor):
             cible_pos = planetes[0]["position"]
             cargo_used = sum(ship.get("cargo", {}).get("resources", {}).values())
             cargo_cap = ship.get("cargo_capacity", 1)
-            cargo_perc = (cargo_used / cargo_cap) * 100 if cargo_cap > 0 else 0
+            cargo_perc = int((cargo_used / cargo_cap) * 100) if cargo_cap > 0 else 0
 
-            # Calcul exact aller (à vide) + retour (chargé à 100%) comme dans Upgrader
+            # Calcul exact aller (selon cargaison) + retour (chargé à 100%)
             cout_aller = self.sdk.compute_travel_cost(station_pos, cible_pos, ship["stats"], cargo_perc)
             cout_retour = self.sdk.compute_travel_cost(cible_pos, station_pos, ship["stats"], 100)
-            fuel_necessaire = float(cout_aller["fuel_consumption"]) + float(cout_retour["fuel_consumption"])
+            fuel_aller = float(cout_aller.get("fuel_consumption") or cout_aller.get("fuel") or 0)
+            fuel_retour = float(cout_retour.get("fuel_consumption") or cout_retour.get("fuel") or 0)
+            fuel_necessaire = fuel_aller + fuel_retour
 
             if ship["fuel_tank"] >= fuel_necessaire * 1.1:
                 self.go_upgrader = False
+                self.bonus_fuel_fait = False
 
                 self.en_mission = True
                 self.depart_time = time.time()
@@ -283,6 +327,7 @@ class Ship(GameActor):
             else:
                 self.log("Carburant insuffisant pour l'aller-retour")
                 return 2
+
 
         # =====================================================================
         # 3. DANS L'ESPACE (Sur la planète ou en transit)

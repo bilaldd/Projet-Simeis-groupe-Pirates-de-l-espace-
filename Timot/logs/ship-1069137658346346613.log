@@ -1,0 +1,32 @@
+10/12/2026 15:40:37| Init ship
+10/12/2026 15:40:38| Module 'miner' acheté et installé sur le vaisseau !
+10/12/2026 15:40:38| Pilote 1162560457 embauché et assigné !
+10/12/2026 15:40:39| Opérateur 2875224044 embauché et assigné au module 1 !
+10/12/2026 15:40:39| ship-1069137658346346613 > { "cible": "upgrader", "priorities": [{ "id": 14422986563533221645, "kind": "ship", "level": 10 }, { "id": 60618695241700277, "kind": "ship", "level": 3 }, { "id": 17479568882542378428, "kind": "ship", "level": 1 }], "ship_id": 1069137658346346613, "station_id": 57437, "type": "upgrade_request" }
+10/12/2026 15:40:39| Vaisseau prêt : 'upgrade_request' envoyée à l'Upgrader...
+10/12/2026 15:40:41| L'Upgrader a envoyé 'ship_can_depart' : prêt au décollage !
+10/12/2026 15:40:43| ship-1069137658346346613 > { "ship_message": "En route vers la plan\u00e8te" }
+10/12/2026 15:40:48| Extraction lancée sur la planète...
+10/12/2026 15:40:53| ship-1069137658346346613 > { "ship_message": "Retour \u00e0 la station" }
+10/12/2026 15:41:14| Fin de boucle : 30.68s | Coût = 272.2 (Fuel: 145.54, Coque: 4.09, Salaires: 122.57) | Variation solde: -165.72
+10/12/2026 15:41:14| ship-1069137658346346613 > { "cout_total": 272.2, "details": { "coque": 4.09, "fuel": 145.54, "salaires": 122.57 }, "ship_id": 1069137658346346613, "temps_sec": 30.68, "type": "bilan_boucle", "variation_solde": -165.72 }
+10/12/2026 15:41:14| Error: This station doesn't have a trader assigned 
+#####
+Traceback: 
+ Traceback (most recent call last):
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\game.py", line 18, in run
+    nsleep = self.loop()
+             ^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\ship.py", line 122, in loop
+    self.sdk.buy_hull_for_repair(self.station_id, self.ship_id)
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 185, in buy_hull_for_repair
+    return self.post(f"/market/{sta}/buy/hull/{need}")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 68, in post
+    return self.api(*args, method="POST", body=body, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\braha\Projet.litchipie\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 60, in api
+    raise SimeisError(err)
+sdk.SimeisError: This station doesn't have a trader assigned
+ 
+#####
