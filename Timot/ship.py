@@ -48,47 +48,55 @@ class Ship(GameActor):
 
         # 2. À LA STATION
         if at_station:
-            # --- 0. BILAN FIN DE BOUCLE (Si le vaisseau revient d'un trajet) ---
+         # --- 0. BILAN FIN DE BOUCLE (Si le vaisseau revient d'une mission) ---
             if getattr(self, "en_mission", False):
                 maintenant = time.time()
                 temps_boucle = round(maintenant - getattr(self, "depart_time", maintenant), 2)
 
-                # Récupération des prix unitaires sur le marché de la station
-                market = station.get("market", {})
-                prix_fuel = market.get("fuel", {}).get("buy", 1)
-                prix_hull = market.get("hull", {}).get("buy", 1)
+                # 1. Prix officiels directs via get_market_prices() (ce sont directement des floats)
+                prices = self.sdk.get_market_prices()
+                prix_fuel = prices.get("fuel", 1)
+                prix_hull = prices.get("hull", 1)
 
-                # Consommation réelle de fuel et dégradation réelle de la coque sur le cycle
+                # 2. Consommation réelle via get_ship_status()
                 fuel_conso = max(0.0, getattr(self, "fuel_depart", ship["fuel_tank"]) - ship["fuel_tank"])
                 hull_abime = max(0.0, ship.get("hull_decay", 0) - getattr(self, "hull_depart", 0))
 
                 cout_fuel = fuel_conso * prix_fuel
                 cout_hull = hull_abime * prix_hull
 
-                # Calcul des salaires par seconde (équipage du vaisseau + Trader de la station)
-                salaire_sec_ship = sum(
-                    c.get("salary", c.get("wage", 0)) for c in ship.get("crew", {}).values()
+                # 3. Salaires exacts via get_all_wages() et get_ship_wages_cost()
+                all_wages = self.sdk.get_all_wages()
+                wages_ship_sec = self.sdk.get_ship_wages_cost(self.ship_id)
+                wages_trader_sec = sum(
+                    info["wage"]
+                    for info in all_wages.values()
+                    if isinstance(info, dict)
+                    and info.get("crew_type") == "trader"
+                    and info.get("assigned_id") == self.station_id
                 )
-                salaire_sec_trader = sum(
-                    c.get("salary", c.get("wage", 0))
-                    for c in station.get("crew", {}).values()
-                    if c.get("member_type", "").lower() == "trader"
-                )
-                cout_salaires = (salaire_sec_ship + salaire_sec_trader) * temps_boucle
+
+                cout_salaires = (wages_ship_sec + wages_trader_sec) * temps_boucle
+
+                # 4. Variation réelle du solde joueur via get_player_status()
+                argent_actuel = self.sdk.get_player_status()["money"]
+                variation_solde = round(argent_actuel - getattr(self, "argent_depart", argent_actuel), 2)
 
                 cout_total = round(cout_fuel + cout_hull + cout_salaires, 2)
 
                 self.log(
-                    f"Fin de boucle : {temps_boucle}s | Coût total = {cout_total} "
-                    f"(Fuel: {round(cout_fuel, 2)}, Coque: {round(cout_hull, 2)}, Salaires: {round(cout_salaires, 2)})"
+                    f"Fin de boucle : {temps_boucle}s | Coût = {cout_total} "
+                    f"(Fuel: {round(cout_fuel, 2)}, Coque: {round(cout_hull, 2)}, "
+                    f"Salaires: {round(cout_salaires, 2)}) | Variation solde: {variation_solde}"
                 )
 
-                # Envoi du bilan au Trader et à l'Upgrader via BureauDePoste
+                # Envoi du bilan au Trader et à l'Upgrader
                 self.msg.put(
                     type="bilan_boucle",
                     ship_id=self.ship_id,
                     temps_sec=temps_boucle,
                     cout_total=cout_total,
+                    variation_solde=variation_solde,
                     details={
                         "fuel": round(cout_fuel, 2),
                         "coque": round(cout_hull, 2),
@@ -96,6 +104,7 @@ class Ship(GameActor):
                     }
                 )
                 self.en_mission = False
+
 
             # --- A. RÉPARATION DIRECTE ---
             if ship.get("hull_decay", 0) > 0:
