@@ -53,3 +53,58 @@ sdk.SimeisError: Argument speed <= 0 has an invalid value
  
 #####
 10/12/2026 13:42:33| Init upgrader
+10/12/2026 14:11:00| Init upgrader
+10/12/2026 14:11:37| Init upgrader
+10/12/2026 14:33:24| Init upgrader
+10/12/2026 14:33:25| Error: Argument speed <= 0 has an invalid value 
+#####
+Traceback: 
+ Traceback (most recent call last):
+  File "C:\Users\julie.JMAVEAU\Documents\Pitchipi-challenge\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\game.py", line 22, in run
+    self.handle_message(src, msg)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\julie.JMAVEAU\Documents\Pitchipi-challenge\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\upgrader.py", line 28, in handle_message
+    self._handle_upgrade_request(src, msg)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\julie.JMAVEAU\Documents\Pitchipi-challenge\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\upgrader.py", line 44, in _handle_upgrade_request
+        selected, round_trip = self._select_safe_ship(
+                               ~~~~~~~~~~~~~~~~~~~~~~^
+    station_id,
+    ^^^^^^^^^^^
+    ...<2 lines>...
+    speed_ship,
+    ^^^^^^^^^^^
+            )
+            ^
+  File "C:\Users\julie.JMAVEAU\Documents\Pitchipi-challenge\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\upgrader.py", line 97, in _select_safe_ship
+    round_trip = self._round_trip_cost(station_id, ship_id, speed_ship)
+  File "C:\Users\julie.JMAVEAU\Documents\Pitchipi-challenge\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\upgrader.py", line 149, in _round_trip_cost
+    outward = self._navigation_cost(
+        station["position"],
+    ...<3 lines>...
+        0,
+    )
+  File "C:\Users\julie.JMAVEAU\Documents\Pitchipi-challenge\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\upgrader.py", line 174, in _navigation_cost
+    costs = self.sdk.compute_travel_cost(
+        origin,
+    ...<2 lines>...
+        cargo_usage_perc,
+    )
+  File "C:\Users\julie.JMAVEAU\Documents\Pitchipi-challenge\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 148, in compute_travel_cost
+    return self.post("/calc/navigation", body={
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "origin": origin,
+        ^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        "cargo_usage_perc": cargo_usage_perc,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+  File "C:\Users\julie.JMAVEAU\Documents\Pitchipi-challenge\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 68, in post
+    return self.api(*args, method="POST", body=body, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\julie.JMAVEAU\Documents\Pitchipi-challenge\Projet-Simeis-groupe-Pirates-de-l-espace-\Timot\sdk.py", line 60, in api
+    raise SimeisError(err)
+sdk.SimeisError: Argument speed <= 0 has an invalid value
+ 
+#####
