@@ -56,14 +56,8 @@ class Trader(GameActor):
     print(f"Surplus à vendre : {surplus} unités (+{pourcentage_surplus:.1f} %)")
 
 
-    while stock_actuel > 0:
-    
-    #envoie un message à la personne qui s'occupe du ship pour lui dire que le stockage est vide
-    def loop(self):
-        self.msg.put(trader_message="c'est bon, j'ai vendu les ressources")  
-        return 1
     # Retourne le nombre de secondes à attendre avant l'exécution
     # de la prochaine boucle
     def loop(self):
-        self.msg.put(trader_message="coucou") # Message à envoyer aux autres acteurs
+        self.msg.put(trader_message="tout est vendu normalement") # Message à envoyer aux autres acteurs
         return 1    # J'ai décidé que j'attendrai 1 sec avant la prochaine boucle
