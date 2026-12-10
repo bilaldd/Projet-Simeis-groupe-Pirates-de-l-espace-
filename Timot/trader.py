@@ -1,5 +1,5 @@
 from game import GameActor
-from trader import Trader
+
 import json
 import random
 import time
