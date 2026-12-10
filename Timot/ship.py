@@ -175,10 +175,12 @@ class Ship(GameActor):
                         self.place_liberee = False
                         return 0.5
 
-            # --- D. AFFECTATION DE L'ÉQUIPAGE DISPONIBLE EN STATION ---
+            # --- D. AFFECTATION (ET EMBAUCHE SI MANQUANT) DE L'ÉQUIPAGE ---
             station = self.sdk.get_station_status(self.station_id)
             crew_station = station.get("crew", {})
             modules_ship = ship.get("modules", {})
+
+            # 1. Assigner l'équipage déjà présent en station
             for crew_id, infos in crew_station.items():
                 m_type = infos.get("member_type", "").lower()
                 if m_type == "pilot":
@@ -193,10 +195,31 @@ class Ship(GameActor):
                             break
                         except Exception:
                             continue
-            # On relit l'état après l'affectation de l'équipage :
-            # sans vitesse, le SDK refuse tout calcul de navigation.
+
+            # 2. Vérifier si le vaisseau a maintenant une vitesse (un pilote)
             ship = self.sdk.get_ship_status(self.ship_id)
             speed = float(ship.get("stats", {}).get("speed", 0) or 0)
+
+            if speed <= 0:
+                try:
+                    # Aucun pilote en station -> on en embauche un et on l'assigne !
+                    pilote = self.sdk.hire_crew(self.station_id, "pilot")
+                    self.sdk.assign_crew_to_ship(self.station_id, self.ship_id, pilote["id"], "pilot")
+                    self.log(f"Pilote {pilote['id']} embauché et assigné au vaisseau !")
+
+                    # Si le vaisseau a des modules (ex: laser de minage), on embauche aussi un opérateur
+                    for mod_id in ship.get("modules", {}):
+                        try:
+                            op = self.sdk.hire_crew(self.station_id, "operator")
+                            self.sdk.assign_crew_to_ship(self.station_id, self.ship_id, op["id"], mod_id)
+                            self.log(f"Opérateur {op['id']} embauché et assigné au module {mod_id} !")
+                        except Exception:
+                            pass
+                    return 0.5  # On relance la boucle immédiatement pour décoller
+                except Exception as e:
+                    self.log(f"Impossible d'embaucher un pilote ({e})")
+                    return 2
+
 
             if speed <= 0:
                 self.log("Attente d'un pilote actif : vitesse du vaisseau = 0")
@@ -284,6 +307,9 @@ class Ship(GameActor):
 def acheter_premier_vaisseau(sdk, player_id, station_id, poste):
     all_ships = sdk.shop_list_ship(station_id)
     ship_id = all_ships[0]["id"]
-    sdk.buy_ship(station_id, ship_id)
-    return Ship(sdk, player_id, station_id, ship_id, poste.new(f"ship-{ship_id}"))
+    res = sdk.buy_ship(station_id, ship_id)
+    # Le serveur renvoie l'ID réel de l'instance du vaisseau acheté
+    real_ship_id = res.get("shipId") or res.get("id") or ship_id
+    return Ship(sdk, player_id, station_id, real_ship_id, poste.new(f"ship-{real_ship_id}"))
+
 

@@ -1,6 +1,5 @@
 from game import GameActor
 
-
 class Trader(GameActor):
     def __init__(self, sdk, player_id, station_id, msg):
         GameActor.__init__(self, msg)
@@ -21,10 +20,13 @@ class Trader(GameActor):
 
     def _embaucher_et_assigner_trader(self):
         if not self.sdk.station_has_trader(self.station_id):
-            reponse_embauche = self.sdk.hire_crew(self.station_id, "trader")
-            trader_id = reponse_embauche["id"]
-            self.sdk.assign_trader_to_station(self.station_id, trader_id)
-            self.log(f"1er aller-retour du vaisseau terminé ! Trader embauché (ID: {trader_id}) et assigné.")
+            try:
+                reponse_embauche = self.sdk.hire_crew(self.station_id, "trader")
+                trader_id = reponse_embauche["id"]
+                self.sdk.assign_trader_to_station(self.station_id, trader_id)
+                self.log(f"1er aller-retour terminé ! Trader embauché (ID: {trader_id}) et assigné.")
+            except Exception as e:
+                self.log(f"Impossible d'embaucher le Trader pour l'instant ({e})")
 
     # Réception des messages envoyés par le Ship
     def handle_message(self, src, msg):
@@ -81,6 +83,10 @@ class Trader(GameActor):
         self.vaisseau_revenu = True
         self._embaucher_et_assigner_trader()
 
+        # Sécurité : on ne peut vendre sur le marché que si un Trader est bien assigné en station
+        if not self.sdk.station_has_trader(self.station_id):
+            return 2
+
         # --- CAS 1 : Urgence ("station_pleine") envoyée par le vaisseau ---
         if self.demande_vidage_ship is not None:
             place_dispo = max(0, limite_stock_75 - stock_actuel_hors_fuel)
@@ -113,3 +119,4 @@ class Trader(GameActor):
                     self.log(f"Vente de routine : {qte} {res_name} vendus sur le marché.")
 
         return 2
+
