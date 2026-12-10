@@ -245,261 +245,188 @@ class SimeisSDK:
     def start_extraction(self, ship_id):
         return self.post(f"/ship/{ship_id}/extraction/start")
 
-   import time
-from game import GameActor
+    def stop_extraction(self, ship_id):
+        return self.post(f"/ship/{ship_id}/extraction/stop")
 
-class Ship(GameActor):
-    def __init__(self, sdk, player_id, station_id, ship_id, msg):
-        GameActor.__init__(self, msg)
-        self.player_id = player_id
-        self.station_id = station_id
-        self.ship_id = ship_id
-        self.sdk = sdk
-        self.alive = True
+    def unload(self, sta, ship_id, res, amnt):
+        return self.post(f"/ship/{ship_id}/unload/{sta}/{res}/{amnt}")
 
-    def init(self):
-        self.log("Init ship")
+    def unload_all(self, sta, ship_id):
+        return self.post(f"/ship/{ship_id}/unload/{sta}/all")
 
-    def handle_message(self, src, msg):
-        super().handle_message(src, msg)  # LAISSEZ ÇA ICI SVP
+    def return_station_and_unload_all(self, sta, ship_id):
+        ship = self.get(f"/ship/{ship_id}")
+        station = self.get(f"/station/{sta}")
+        result = {}
+        if ship["position"] != station["position"]:
+            result["travel"] = self.travel(ship["id"], station["position"])
+        result["unload"] = self.unload_all(sta, ship_id)
+        return result
 
-        if not isinstance(msg, dict):
-            return
+    def get_station_resources(self, sta):
+        return self.get(f"/station/{sta}")["cargo"]["resources"]
 
-        msg_type = msg.get("type")
+    def get_market_prices(self):
+        return self.get("/market/prices")
 
-        # 1. Réponse du Trader ("place_liberee")
-        if msg_type == "place_liberee":
-            if msg.get("ship_id") in [self.ship_id, None]:
-                self.place_liberee = True
-                self.attente_trader = False
-                self.log("Le Trader a libéré de la place en station !")
+    def sell_resource(self, sta, res, amnt):
+        return self.post(f"/market/{sta}/sell/{res}/{amnt}")
 
-        # 2. Réponse de l'Upgrader ("go_depart")
-        elif msg_type == "go_depart":
-            if msg.get("ship_id") in [self.ship_id, None]:
-                self.go_upgrader = True
-                self.attente_upgrader = False
-                self.log("L'Upgrader a donné le GO pour repartir !")
+    def buy_resource(self, sta, res, amnt):
+        return self.post(f"/market/{sta}/buy/{res}/{amnt}")
 
-    def loop(self):
-        # 1. ÉTAT ET SURVEILLANCE
-        ship = self.sdk.get_ship_status(self.ship_id)
-        station = self.sdk.get_station_status(self.station_id)
-        station_pos = station["position"]
-        at_station = all(abs(a - b) < 1.0 for a, b in zip(ship["position"], station_pos))
+    def get_syslogs(self):
+        return self.get("/syslogs")["events"]
 
-        # Si le vaisseau est en train de miner, on vérifie si la soute est pleine pour arrêter l'extraction
-        if ship["state"] == "Extracting":
-            cargo_used = sum(ship.get("cargo", {}).get("resources", {}).values())
-            cargo_cap = ship.get("cargo_capacity", 1)
-            if cargo_used >= cargo_cap:
-                self.sdk.stop_extraction(self.ship_id)
-                self.log("Soute pleine : arrêt de l'extraction !")
-                return 0.5
-            return 2
+    def get_resources_info(self):
+        return self.get("/resources")
 
-        # Si le vaisseau est en trajet (ou autre état occupé), on attend 1s sans bloquer les messages
-        if ship["state"] != "Idle":
-            return 1
+    def get_ship_wages_cost(self, ship_id):
+        return self.get(f"/ship/{ship_id}/wages")["wages"]
 
-        # =====================================================================
-        # 2. À LA STATION
-        # =====================================================================
-        if at_station:
-            # --- 0. BILAN FIN DE BOUCLE (Si le vaisseau revient d'une mission) ---
-            if getattr(self, "en_mission", False):
-                maintenant = time.time()
-                temps_boucle = round(maintenant - getattr(self, "depart_time", maintenant), 2)
+    def list_ship_crew_upgrades(self, sta, ship_id):
+        return self.get(f"/station/{sta}/crew/upgrade/ship/{ship_id}")
 
-                # Prix officiels via get_market_prices()
-                prices = self.sdk.get_market_prices()
-                prix_fuel = prices.get("fuel", {}).get("buy", 1)
-                prix_hull = prices.get("hull", {}).get("buy", 1)
+    def list_ship_module_upgrades(self, sta, ship_id):
+        return self.get(f"/station/{sta}/shop/modules/{ship_id}/upgrade")
 
-                # Consommation réelle de fuel et dégradation de la coque
-                fuel_conso = max(0.0, getattr(self, "fuel_depart", ship["fuel_tank"]) - ship["fuel_tank"])
-                hull_abime = max(0.0, ship.get("hull_decay", 0) - getattr(self, "hull_depart", 0))
+    def list_ship_upgrades(self, sta, ship_id):
+        return self.get(f"/station/{sta}/shipyard/upgrade/{ship_id}")
 
-                cout_fuel = fuel_conso * prix_fuel
-                cout_hull = hull_abime * prix_hull
+    def list_station_upgrades(self, sta):
+        return self.get(f"/station/{sta}/upgrades")
 
-                # Salaires officiels par seconde via le SDK (Vaisseau + Station/Trader)
-                wages_ship = self.sdk.get_ship_wages_cost(self.ship_id)
-                sta_wages_data = self.sdk.get_station_wages(self.station_id)
-                wages_sta = sta_wages_data.get("wages", 0) if isinstance(sta_wages_data, dict) else sta_wages_data
-                cout_salaires = (wages_ship + wages_sta) * temps_boucle
+    def upgrade_ship_crew(self, sta, ship_id, crew_id):
+        return self.post(f"/station/{sta}/crew/upgrade/ship/{ship_id}/{crew_id}")
 
-                cout_total = round(cout_fuel + cout_hull + cout_salaires, 2)
+    def upgrade_ship_module(self, sta, ship_id, mod_id):
+        return self.post(f"/station/{sta}/shop/modules/{ship_id}/upgrade/{mod_id}")
 
-                self.log(
-                    f"Fin de boucle : {temps_boucle}s | Coût = {cout_total} "
-                    f"(Fuel: {round(cout_fuel, 2)}, Coque: {round(cout_hull, 2)}, Salaires: {round(cout_salaires, 2)})"
-                )
+    def upgrade_station_cargo(self, sta, ncargo):
+        return self.post(f"/station/{sta}/shop/cargo/buy/{ncargo}")
 
-                # Envoi du bilan au Trader et à l'Upgrader
-                self.msg.put(
-                    type="bilan_boucle",
-                    ship_id=self.ship_id,
-                    temps_sec=temps_boucle,
-                    cout_total=cout_total,
-                    details={
-                        "fuel": round(cout_fuel, 2),
-                        "coque": round(cout_hull, 2),
-                        "salaires": round(cout_salaires, 2)
-                    }
-                )
-                self.en_mission = False
+    def upgrade_station_crew(self, sta, crew_id):
+        return self.post(f"/station/{sta}/crew/upgrade/{crew_id}")
 
-            # --- A. RÉPARATION DIRECTE ---
-            if ship.get("hull_decay", 0) > 0:
-                self.sdk.buy_hull_for_repair(self.station_id, self.ship_id)
-                self.sdk.repair_ship(self.station_id, self.ship_id)
+    def buy_ship_upgrade(self, sta, ship_id, upgtype):
+        return self.post(f"/station/{sta}/shipyard/upgrade/{ship_id}/{upgtype}")
 
-            # --- B. CARBURANT + 1% BONUS STATION (plafonné à 15% de la station) ---
-            if ship["fuel_tank"] < ship["fuel_tank_capacity"]:
-                self.sdk.buy_fuel_for_refuel(self.station_id, self.ship_id)
-                self.sdk.refuel_ship(self.station_id, self.ship_id)
+    def buy_ship_expansion(self, sta, ship_id, exptype, n):
+        return self.post(f"/station/{sta}/shipyard/upgrade/{ship_id}/expand/{exptype}/{n}")
 
-                station = self.sdk.get_station_status(self.station_id)
-                sta_cargo = station.get("cargo", {})
-                sta_cap = sta_cargo.get("capacity", 0)
-                fuel_actuel_sta = sta_cargo.get("resources", {}).get("fuel", 0)
-                limite_fuel_sta = int(sta_cap * 0.15)
+    def compute_mining_rate(self, modtype, modrank, oprank, planet, power_attr={}):
+        return  self.post("/calc/mining_rate", body={
+            "module_type": modtype,
+            "module_rank": modrank,
+            "operator_rank": oprank,
+            "planet_coord": planet,
+            "power_attribution": power_attr,
+        })
 
-                if sta_cap > 0 and fuel_actuel_sta < limite_fuel_sta:
-                    bonus_1_pourcent = max(1, int(sta_cap * 0.01))
-                    a_acheter = min(bonus_1_pourcent, limite_fuel_sta - fuel_actuel_sta)
-                    if a_acheter > 0:
-                        self.sdk.buy_resource(self.station_id, "fuel", a_acheter)
-                        self.log(f"+{a_acheter} fuel ajouté en réserve station ({fuel_actuel_sta + a_acheter}/{limite_fuel_sta})")
+    def compute_ship_mining_rate(self, ship_id, planet, power_attr={}):
+        return  self.post(f"/calc/mining_rate/{ship_id}", body={
+            "planet_coord": planet,
+            "power_attribution": power_attr,
+        })
 
-            # --- C. DÉCHARGEMENT DU CARGO (75% stock / 15% fuel / 10% vide) ---
-            ship = self.sdk.get_ship_status(self.ship_id)
-            ship_res = ship.get("cargo", {}).get("resources", {})
-            ressources_a_vider = {k: v for k, v in ship_res.items() if v > 0}
+    def compute_upgrade_ship(self, start_reactor, start_shield, start_pilot, start_cargo_capacity, end_reactor=None, end_shield=None, end_pilot=None, end_cargo_capacity=None):
+        if end_reactor is None:
+            end_reactor = start_reactor
+        if end_shield is None:
+            end_shield = start_shield
+        if end_pilot is None:
+            end_pilot = start_pilot
+        if end_cargo_capacity is None:
+            end_cargo_capacity = start_cargo_capacity
+        return self.post("/calc/upgrade/ship", body={
+            "start_reactor_rank": start_reactor,
+            "end_reactor_rank": end_reactor,
+            "start_shield_rank": start_shield,
+            "end_shield_rank": end_shield,
+            "start_pilot_rank": start_pilot,
+            "end_pilot_rank": end_pilot,
+            "start_cargo_capacity": start_cargo_capacity,
+            "end_cargo_capacity": end_cargo_capacity,
+        })
 
-            if ressources_a_vider:
-                station = self.sdk.get_station_status(self.station_id)
-                sta_cargo = station.get("cargo", {})
-                sta_cap = sta_cargo.get("capacity", 0)
-                sta_res = sta_cargo.get("resources", {})
+    def compute_upgrade_module(self, modtype, mod_start_rank, crew_start_rank, mod_end_rank=None, crew_end_rank=None):
+        if mod_end_rank is None:
+            mod_end_rank = mod_start_rank
+        if crew_end_rank is None:
+            crew_end_rank = crew_start_rank
+        return self.post("/calc/upgrade/module", body={
+            "module_type": modtype,
+            "module_start_rank": mod_start_rank,
+            "module_end_rank": mod_end_rank,
+            "crew_start_rank": crew_start_rank,
+            "crew_end_rank": crew_end_rank,
+        })
 
-                stock_actuel_hors_fuel = sum(v for k, v in sta_res.items() if k != "fuel")
-                limite_stock_75 = int(sta_cap * 0.75)
-                place_dispo_stock = max(0, limite_stock_75 - stock_actuel_hors_fuel)
+    def compute_upgrade_trader(self, start, end):
+        return self.post("/calc/upgrade/trader", body={
+            "trader_start_rank": start,
+            "trader_end_rank": end,
+        })
 
-                for res_name, qte in ressources_a_vider.items():
-                    if place_dispo_stock <= 0:
-                        break
-                    depot = min(qte, place_dispo_stock)
-                    if depot > 0:
-                        self.sdk.unload(self.station_id, self.ship_id, res_name, depot)
-                        place_dispo_stock -= depot
+    def game_version(self):
+        return self.get("/version")
 
-                ship = self.sdk.get_ship_status(self.ship_id)
-                cargo_restant = {k: v for k, v in ship.get("cargo", {}).get("resources", {}).items() if v > 0}
+    def get_game_stats(self):
+        return self.get("/gamestats")
 
-                if cargo_restant:
-                    if not getattr(self, "place_liberee", False):
-                        if not getattr(self, "attente_trader", False):
-                            self.msg.put(
-                                type="station_pleine",
-                                ship_id=self.ship_id,
-                                cargo_restant=cargo_restant,
-                                total_restant=sum(cargo_restant.values())
-                            )
-                            self.attente_trader = True
-                            self.log(f"Cargo restant ({cargo_restant}) : alerte envoyée au Trader.")
-                        return 1
-                    else:
-                        self.place_liberee = False
-                        return 0.5
+    def get_fee_rate(self, sta):
+        return self.get(f"/market/{sta}/fee_rate")
 
-            # --- D. AFFECTATION DE L'ÉQUIPAGE DISPONIBLE EN STATION ---
-            station = self.sdk.get_station_status(self.station_id)
-            crew_station = station.get("crew", {})
-            modules_ship = ship.get("modules", {})
-            for crew_id, infos in crew_station.items():
-                m_type = infos.get("member_type", "").lower()
-                if m_type == "pilot":
-                    try:
-                        self.sdk.assign_crew_to_ship(self.station_id, self.ship_id, crew_id, "pilot")
-                    except Exception:
-                        pass
-                elif m_type == "operator":
-                    for mod_id in modules_ship:
-                        try:
-                            self.sdk.assign_crew_to_ship(self.station_id, self.ship_id, crew_id, mod_id)
-                            break
-                        except Exception:
-                            continue
+    def list_industry_to_buy(self, sta):
+        return self.get(f"/station/{sta}/industry/buy")
 
-            # --- E. DEMANDE DU "GO" À L'UPGRADER AVANT DE REPARTIR ---
-            if not getattr(self, "go_upgrader", False):
-                if not getattr(self, "attente_upgrader", False):
-                    self.msg.put(
-                        type="pret_depart",
-                        ship_id=self.ship_id
-                    )
-                    self.attente_upgrader = True
-                    self.log("Vaisseau prêt : demande du GO envoyée à l'Upgrader...")
-                return 1
+    def buy_industry(self, sta, name):
+        return self.post(f"/station/{sta}/industry/buy/{name}")
 
-            # --- F. NAVIGATION PRÉDICTIVE & TOP DÉPART CHRONO ---
-            ship = self.sdk.get_ship_status(self.ship_id)
-            planetes = self.sdk.scan_planets(self.station_id)
-            if not planetes:
-                return 2
+    def get_industry_production(self, sta, iid):
+        return self.get(f"/station/{sta}/industry/production/{iid}")
 
-            cible_pos = planetes[0]["position"]
-            cargo_used = sum(ship.get("cargo", {}).get("resources", {}).values())
-            cargo_cap = ship.get("cargo_capacity", 1)
-            cargo_perc = cargo_used / cargo_cap if cargo_cap > 0 else 0.0
-                        cout = self.sdk.compute_travel_cost(station_pos, cible_pos, ship["stats"], cargo_perc)
+    def assign_crew_to_industry(self, sta, crew_id, iid):
+        return self.post(f"/station/{sta}/crew/assign/{crew_id}/industry/{iid}")
 
-            if ship["fuel_tank"] >= cout["fuel"] * 2.1:
-                self.go_upgrader = False
+    def start_industry(self, sta, iid):
+        return self.post(f"/station/{sta}/industry/start/{iid}")
 
-                # Enregistrement des compteurs de départ pour le bilan de fin de boucle
-                self.en_mission = True
-                self.depart_time = time.time()
-                self.fuel_depart = ship["fuel_tank"]
-                self.hull_depart = ship.get("hull_decay", 0)
+    def stop_industry(self, sta, iid):
+        return self.post(f"/station/{sta}/industry/stop/{iid}")
 
-                costs = self.sdk.travel(self.ship_id, cible_pos, wait_end=False)
-                self.msg.put(ship_message="En route vers la planète")
-                return max(1, costs["duration"])
-            else:
-                self.log("Carburant insuffisant pour l'aller-retour")
-                return 2
+    def upgrade_industry(self, sta, iid):
+        return self.post(f"/station/{sta}/industry/upgrade/{iid}")
 
-        # =====================================================================
-        # 3. DANS L'ESPACE (Sur la planète ou en transit)
-        # =====================================================================
+    def get_extraction_power_attribution(self, ship_id):
+        return self.get(f"/ship/{ship_id}/extraction/power_attribution")
+
+    def set_extraction_power_attribution(self, ship_id, res, pow):
+        return self.post(f"/ship/{ship_id}/extraction/power_attribution/{res}/{pow}")
+
+    def get_station_wages(self, sta):
+        return self.get(f"/station/{sta}/wages")
+
+    def get_all_wages(self):
+        return self.get("/player/wages")
+
+    def unassign_crew(self, sta, id):
+        return self.post(f"/station/{sta}/crew/unassign/{id}")
+
+    def get_game_config(self):
+        return self.get("/configuration")
+
+    def compute_ship_wages(self, opranks, pilot_rank=None):
+        if pilot_rank is None:
+            return self.post("/calc/wages/ship", body={"operator_ranks": opranks})
         else:
-            planetes = self.sdk.scan_planets(self.station_id)
-            cible_pos = planetes[0]["position"]
-            at_planet = all(abs(a - b) < 1.0 for a, b in zip(ship["position"], cible_pos))
+            return self.post("/calc/wages/ship", body={
+                "operator_ranks": opranks,
+                "pilot_rank": pilot_rank,
+            })
 
-            cargo_used = sum(ship.get("cargo", {}).get("resources", {}).values())
-            cargo_cap = ship.get("cargo_capacity", 1)
+    def get_player_history(self):
+        return self.get("/player/history")
 
-            # Si arrivé sur la planète et soute non pleine -> on lance l'extraction
-            if at_planet and cargo_used < cargo_cap:
-                self.sdk.start_extraction(self.ship_id)
-                self.log("Extraction lancée sur la planète...")
-                return 2
-
-            # Sinon (soute pleine) -> retour à la station
-            costs = self.sdk.travel(self.ship_id, station_pos, wait_end=False)
-            self.msg.put(ship_message="Retour à la station")
-            return max(1, costs["duration"])
-
-
-def acheter_premier_vaisseau(sdk, player_id, station_id, poste):
-    all_ships = sdk.shop_list_ship(station_id)
-    ship_id = all_ships[0]["id"]
-    sdk.buy_ship(station_id, ship_id)
-    return Ship(sdk, player_id, station_id, ship_id, poste.new(f"ship-{ship_id}"))
-
+    def reassign_operator(self, ship_id, opid, mid):
+        return self.post(f"/ship/{ship_id}/reassign/{opid}/{mid}")
